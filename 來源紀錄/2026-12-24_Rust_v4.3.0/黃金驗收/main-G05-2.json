@@ -1,0 +1,63 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "14:25",
+      "id": "U1",
+      "role": "護理師",
+      "text": "本班解稀便一次，下午仍感疲倦，能自行飲水。"
+    },
+    {
+      "at": "14:26",
+      "id": "U2",
+      "role": "病人",
+      "text": "我可以自己喝水。"
+    },
+    {
+      "at": "14:55",
+      "id": "U3",
+      "role": "護理師",
+      "text": "小夜班請查血鉀複驗報告。"
+    }
+  ],
+  "codes": [],
+  "elapsed_ms": 16482,
+  "error": "",
+  "excluded": [],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": true,
+    "hits": 4,
+    "missed": [],
+    "model_ok": true,
+    "pass": true,
+    "routing_ok": true,
+    "source_ok": true,
+    "total": 4
+  },
+  "id": "G05",
+  "input_quality": {
+    "matched": 3,
+    "missing": 0,
+    "role_errors": 0,
+    "text_errors": 0,
+    "turns": 3
+  },
+  "input_tokens": 122,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 20,
+  "owner": "交班護理師",
+  "policy": "對話核對 1.2",
+  "projection": "本班解稀便一次，下午仍感疲倦，能自行飲水。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>本班解稀便一次，下午仍感疲倦，能自行飲水。<|end|><|assistant|>",
+  "raw": "本班解稀便一次，下午仍感疲倦，能自行飲水。",
+  "reasons": [],
+  "registered": false,
+  "route": "覆核",
+  "run_id": "c50462554e7f110aa5d150ffda809766",
+  "started": "2026-12-24T03:21:21.034Z",
+  "summary": "14:25 護理師　本班解稀便一次，下午仍感疲倦，能自行飲水。〔U1〕\n14:26 病人　我可以自己喝水。〔U2〕\n14:55 護理師　小夜班請查血鉀複驗報告。〔U3〕",
+  "trial": 2
+}

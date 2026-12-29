@@ -1,0 +1,40 @@
+{
+  "schema": "GENAI-430-compat",
+  "at_start": "2026-12-29T14:49:39.674390+00:00",
+  "environment": "macOS CrossOver 26.3 Windows 10 x64 CLI via isolated bottle, local HTTP, no browser",
+  "files_compared": 197,
+  "win_exe_sha256": "9363b0b32da8b0ea915c8cdfbeaec82665b6b615fe910e4e5ce5324ff7a8cdf3",
+  "launcher_sha256": "08d2542e74f351fa959f683e66a4647da7249373c5b36e55becc9bd28299e9a8",
+  "model_invocations": 0,
+  "synthetic_only": true,
+  "archive_sha256": "13279068a21ddf6023ecba5626bd09b0ba3fd6f532c3f54a16eff962fd2f7ecc",
+  "windows_version": "Microsoft Windows 10.0.19045",
+  "release": "4.3.0",
+  "site_id_matched": true,
+  "fresh_database": true,
+  "public_assets": 3,
+  "beds": 13,
+  "workshop_pages": 5,
+  "challenges": {
+    "previous_passed": 15,
+    "passed": 25,
+    "total": 25
+  },
+  "risks": 13,
+  "embedded_report_verified": true,
+  "risk_saved_and_read_back": true,
+  "invalid_or_stale_blocked": [
+    422,
+    409
+  ],
+  "isbar_fields": 5,
+  "template_gate": [
+    "paused",
+    "tested",
+    "same_reviewer_blocked",
+    "active"
+  ],
+  "unchanged_distribution": true,
+  "trial_station_closed": true,
+  "passed": true
+}

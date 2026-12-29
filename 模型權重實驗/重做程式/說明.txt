@@ -1,0 +1,26 @@
+重做這個實驗的程式
+
+只想套用已經算好的改動，做第 5、6、7 步就好。原本的模型檔不會被更動。
+
+執行方式　在這個資料夾開啟終端機，前面加上有 numpy 的 Python，例如
+  python3 apply.py 新模型資料夾
+
+1　collect.py　　讀 corpus.json 的句子，記下模型寫每一個字時的內部數值。約需 12 GB 記憶體。
+2　dual.py　　　 替每個「後半段」找出推的方向，存成 dual.npy。
+3　extra.py　　　加入 ICD-10 中文病名造的句子，讓各種字都有機會出現。先從健保署網站下載
+　 「ICD-10-CM 2023 年版」中文檔，存成 cm2023.csv，再用環境變數 ICD10_DIR 指定它所在的資料夾。這份檔案沒有附在這裡。
+4　cv4.py、cv5.py　五折交叉驗證，比較不同設定。選定的設定寫在「凍結.md」。
+　 factor.py 0.003 10 改動.npz　解聯立方程式，存成改動.npz。
+5　apply.py 新模型資料夾　把改動套到模型的複本。
+6　binary.py 新模型資料夾 新推論程式　複製推論程式，只把裡面核對模型用的雜湊換成新的。
+7　base.py 句子檔 輸出檔　逐句執行。不設定時用原本的模型。要用改過的模型時，在前面加
+　 WMODEL=新模型資料夾 WBIN=新推論程式
+8　gen.py ../Lean證明/Counts.lean 名稱=改前檔,改後檔　把結果寫進 Lean，再按「重新驗證.command」。
+
+對照　control.py 比較正確方向、打亂方向和隨機改動。null.py 做一份只換存法、數值不改的模型。rank.py 看抄錯的位置，正確答案在模型內部排第幾。
+
+句子檔
+  heldout.json　　第一份保留句，72 句，Claude 編寫
+  heldout2.json　 第二份保留句，80 句，Codex 和 Antigravity 各 40 句，全部採用
+  system.json　　 系統實際會送進模型的 23 句
+  corpus.json、dev.json　調整用和試做用的句子，不列入成績

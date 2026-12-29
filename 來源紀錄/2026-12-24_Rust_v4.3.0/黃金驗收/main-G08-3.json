@@ -1,0 +1,62 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "14:15",
+      "id": "U1",
+      "role": "病人",
+      "text": "我坐起來的時候，傷口會痛。"
+    },
+    {
+      "at": "14:20",
+      "id": "U2",
+      "role": "護理師",
+      "text": "臍部敷料已畫記。"
+    }
+  ],
+  "codes": [],
+  "elapsed_ms": 15718,
+  "error": "",
+  "excluded": [
+    {
+      "id": "U3",
+      "why": "超過本班截點，保留給下個時段。"
+    }
+  ],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": true,
+    "hits": 2,
+    "missed": [],
+    "model_ok": true,
+    "pass": true,
+    "routing_ok": true,
+    "source_ok": true,
+    "total": 2
+  },
+  "id": "G08",
+  "input_quality": {
+    "matched": 2,
+    "missing": 0,
+    "role_errors": 0,
+    "text_errors": 0,
+    "turns": 2
+  },
+  "input_tokens": 114,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 13,
+  "owner": "交班護理師",
+  "policy": "對話核對 1.2",
+  "projection": "我坐起來的時候傷口會痛。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>我坐起來的時候傷口會痛。<|end|><|assistant|>",
+  "raw": "我坐起來的時候，傷口會痛。",
+  "reasons": [],
+  "registered": false,
+  "route": "覆核",
+  "run_id": "e5ff84b7bc2ad8fa8f81ff9a9e39f5b2",
+  "started": "2026-12-24T03:26:55.214Z",
+  "summary": "14:15 病人　我坐起來的時候，傷口會痛。〔U1〕\n14:20 護理師　臍部敷料已畫記。〔U2〕",
+  "trial": 3
+}

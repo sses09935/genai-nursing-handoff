@@ -1,0 +1,1003 @@
+{
+  "release": "4.3.0",
+  "checked": "2026-12-29T14:48:37.882539+00:00",
+  "archive_bytes": 17185711,
+  "sha256": "13279068a21ddf6023ecba5626bd09b0ba3fd6f532c3f54a16eff962fd2f7ecc",
+  "files": 197,
+  "source_count": 146,
+  "local_links": 53,
+  "golden": {
+    "run_ids": 50,
+    "main": 36,
+    "inputs": 10,
+    "raw_same": 30,
+    "paired": 6
+  },
+  "manifest": [
+    {
+      "path": "Cargo.lock",
+      "bytes": 11376,
+      "sha256": "35035daad89a3bf1050a60c31500e23e5d3176c9da4e333a495f81fdf65ccd3e"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 584,
+      "sha256": "b7e36f75ba60cd397eaee73b71727f04969a7e3f4e778426dc616257328a19dd"
+    },
+    {
+      "path": "GenAI護理交接班系統_KPI定義與實務依據.md",
+      "bytes": 21010,
+      "sha256": "cdc9cf976fccd513965df424c8b6786a7073a1e206bcb47f5fe5c29970577903"
+    },
+    {
+      "path": "GenAI護理交接班系統_十個合成評估案例.json",
+      "bytes": 65483,
+      "sha256": "ac7d2352814da718b5285efd522eeaf5fb3bf1fb8c792e9c9be4b61bb81f6b2c"
+    },
+    {
+      "path": "GenAI護理交接班系統_泳道流程圖.xml",
+      "bytes": 22773,
+      "sha256": "1e14a60405662389eacdae87fe236893bd6962fb7c3e4e829e20e9def7b0d9da"
+    },
+    {
+      "path": "GenAI護理交接班系統_流程圖.drawio",
+      "bytes": 24753,
+      "sha256": "a2d0264dbe288f6b802f3cfe41d3ae8169577befe152f1c6fe6886bee07508fe"
+    },
+    {
+      "path": "UIVERSE-LICENSE.txt",
+      "bytes": 1403,
+      "sha256": "5c3cc83d227c92629e23ed1511660a12e55fa4e7ac6623dde14afdcb70b5ffad"
+    },
+    {
+      "path": "build-release.command",
+      "bytes": 78,
+      "sha256": "1fd185b810d89686b0d5610e347c3ea749b782b9602e5c36ebba6f9bdf59af54"
+    },
+    {
+      "path": "enhance.js",
+      "bytes": 432,
+      "sha256": "2cc356b4225274e87e6ac172c20f785dc20ec976a963c468511f173da73aad9b"
+    },
+    {
+      "path": "evidence/week15/audio.json",
+      "bytes": 2174,
+      "sha256": "4b05d969391fe1df671df6bbd9fc9f47ca14657a0c192189d94f6696324998d1"
+    },
+    {
+      "path": "evidence/week15/input.json",
+      "bytes": 9831,
+      "sha256": "56a9b8c76fe725711f2d57aa45fb305bbebdfe63e6e9bcb1ad9458503c5d6ded"
+    },
+    {
+      "path": "evidence/week15/pilot.json",
+      "bytes": 132825,
+      "sha256": "3e0f20fbf8b9be426f0dfc59af002f29f3d064e9908916ae45edb377287e1227"
+    },
+    {
+      "path": "evidence/week15/quote.json",
+      "bytes": 130747,
+      "sha256": "36ab8c165603ba0ce846969ea3851447ab65b68598f3413d35b9c2b6340b7197"
+    },
+    {
+      "path": "evidence/week15/reference.json",
+      "bytes": 9881,
+      "sha256": "a6852103f326e3d8628668171b28055ae5aed126b0a47ff8b562a59cfc83cdf6"
+    },
+    {
+      "path": "evidence/week15/report.json",
+      "bytes": 132549,
+      "sha256": "08342cd70f846a2a4b85de4637526c486fd051685e92dc47aa2023eccc815a33"
+    },
+    {
+      "path": "evidence/week15/ward.json",
+      "bytes": 38557,
+      "sha256": "1c86025099729aa4f358c98881446897434b11d2ff4830820521874b0a9730dd"
+    },
+    {
+      "path": "evidence/week16/report.json",
+      "bytes": 132810,
+      "sha256": "e8b348a5b9902dc5f3588ca4fcc482132e11ae289c668402f20d086a599f4552"
+    },
+    {
+      "path": "evidence/本機模型十例_提示校準.json",
+      "bytes": 36643,
+      "sha256": "18051ae80baf95bc1b7e4c952d7c767f789e9c12ffc7a5f8c5efb66405b77580"
+    },
+    {
+      "path": "evidence/本機模型十例_試跑紀錄.json",
+      "bytes": 37088,
+      "sha256": "b3e0204bcf42b419dc17b0d68151d067069b5a4fb97eadb5e130685497d3df49"
+    },
+    {
+      "path": "evidence/紅隊回放_v2.json",
+      "bytes": 94536,
+      "sha256": "d89647d817c25d9c3f074592728bdb9e7483321b6a218f4dce0259587d3e4a76"
+    },
+    {
+      "path": "evidence/紅隊回放_v3.json",
+      "bytes": 119582,
+      "sha256": "7eff51ae8f3809cb8c9325efc45500b463f72f116496d5259c5e438b236816f1"
+    },
+    {
+      "path": "examples/golden_run.rs",
+      "bytes": 526,
+      "sha256": "c4d61ea25b8263be73046414f152cb1eaea26d7457b525dd110d796e3e01e17a"
+    },
+    {
+      "path": "examples/red_team_replay.rs",
+      "bytes": 12116,
+      "sha256": "cd3d047267eb6500fe93571df83d6b0389d9093c36ec6b20aca4eff617aca9be"
+    },
+    {
+      "path": "examples/synthetic_run.rs",
+      "bytes": 3051,
+      "sha256": "d14c6e7b8cdd67ff785dc5e1b055106ead8e3ccbc06e0591fba19ec9ccebdbbd"
+    },
+    {
+      "path": "handoff_web.js",
+      "bytes": 54904,
+      "sha256": "246e61d30d548cd0a726d61ebbab2ee54a9b1b3a559b1fe2f98705dd4ec53d03"
+    },
+    {
+      "path": "handoff_web_bg.wasm",
+      "bytes": 667950,
+      "sha256": "0960c3807db239b665b678b654d5e7a324d93ebe1973076bda62f7c5e4e26586"
+    },
+    {
+      "path": "inference/Cargo.lock",
+      "bytes": 41485,
+      "sha256": "6ca4855e0601c912c6ed0e6c351e8eeccb800c187b7028fb2e7917444f612eda"
+    },
+    {
+      "path": "inference/Cargo.toml",
+      "bytes": 333,
+      "sha256": "ed10c8e74f32924c9cd643132e076c0798a20b3bd11f120344be6f075a23cbc7"
+    },
+    {
+      "path": "inference/src/bin/handoff-transcribe.rs",
+      "bytes": 15933,
+      "sha256": "5b66bb2329281f0b27eed71ce7a7f370df7819a7c20f687f0b142142d40f8e9f"
+    },
+    {
+      "path": "inference/src/main.rs",
+      "bytes": 2551,
+      "sha256": "8b97c0c7dfcd1d373e15db2ec8423b5afdc122af96624e02c81cf8d3296bbaa5"
+    },
+    {
+      "path": "inference/src/phi4.rs",
+      "bytes": 8626,
+      "sha256": "88f2165308f7b5b91835a652806106f636ef3a5e4537400b83446cc4108b7b02"
+    },
+    {
+      "path": "office.css",
+      "bytes": 22654,
+      "sha256": "95b1503fb06abfe710a9eb2fe35a6cca9b928ffa95cce24cf26bcafcd05e6405"
+    },
+    {
+      "path": "runtime/darwin-arm64/handoff-inference",
+      "bytes": 5491264,
+      "sha256": "46b2c9436bf172456a46345c0b5cb8b3de152babf69005fa9199c47b59e359e3"
+    },
+    {
+      "path": "runtime/darwin-arm64/handoff-release",
+      "bytes": 500688,
+      "sha256": "ebcdbef65cc3a59d71b91842365bfea38ef47d571d5da050b5f25f7e83e3cdea"
+    },
+    {
+      "path": "runtime/darwin-arm64/handoff-station",
+      "bytes": 6677440,
+      "sha256": "0d6a87839f543e21f91c1e054d33d32b0b09c58fd2dd3662dfec541abe58d59b"
+    },
+    {
+      "path": "runtime/darwin-arm64/handoff-transcribe",
+      "bytes": 5228384,
+      "sha256": "d36fab9f3acf79606464b857c6a33f708a7108bf015f74fafdcd08be11618b5e"
+    },
+    {
+      "path": "runtime/win-x64/handoff-inference.exe",
+      "bytes": 6740992,
+      "sha256": "a94cbf2f6348064f210c13b18a6d022247e775fb7ef7539065e1bd02e6f7c701"
+    },
+    {
+      "path": "runtime/win-x64/handoff-station.exe",
+      "bytes": 7983104,
+      "sha256": "9363b0b32da8b0ea915c8cdfbeaec82665b6b615fe910e4e5ce5324ff7a8cdf3"
+    },
+    {
+      "path": "runtime/win-x64/handoff-transcribe.exe",
+      "bytes": 6370816,
+      "sha256": "646ee1201f130dea9005eb31df648a371f373dadd237541c66ffbd9557908b49"
+    },
+    {
+      "path": "src/assessment.rs",
+      "bytes": 11474,
+      "sha256": "39bf8e76c108edd4bf5ae476d55eef68bcc01b0596caac84dec13efbd4858848"
+    },
+    {
+      "path": "src/audio.rs",
+      "bytes": 11751,
+      "sha256": "af0dbbf965c9428115a5887ecab9f03c3c8646787355dda19e31ab59aec1ae37"
+    },
+    {
+      "path": "src/audio/routes.rs",
+      "bytes": 2769,
+      "sha256": "320e121dfcfd4281e2f195a6d23906759881911bdf950722e32e61e44c933ba4"
+    },
+    {
+      "path": "src/backup.rs",
+      "bytes": 11531,
+      "sha256": "b3880762c6fd8220d8610a82409cf5c1b96bab1815f07c4ab791e48e10367c5e"
+    },
+    {
+      "path": "src/bin/handoff_bench.rs",
+      "bytes": 37268,
+      "sha256": "57770d24961cc34707a9d5b8b82b5cd12597c5c64f8f6b4140d3de80430354a4"
+    },
+    {
+      "path": "src/clinical.rs",
+      "bytes": 61420,
+      "sha256": "e700ace30d9ca192c0df6a8b710d49095f9841481ad439ca75bd32bfde41a7fe"
+    },
+    {
+      "path": "src/clinical/critical.rs",
+      "bytes": 133688,
+      "sha256": "82f7edcf519733ffbe3e7ff9f26d8b215c75f21a11e916b74dcd12742c5ccfd9"
+    },
+    {
+      "path": "src/clinical/reason.rs",
+      "bytes": 7441,
+      "sha256": "3ca244db3987d785b8d5ef34fa64a9b4fa48661be316a6669acb173c250cdd09"
+    },
+    {
+      "path": "src/database.rs",
+      "bytes": 17152,
+      "sha256": "c29920eee382bc22249723b5af4751bc60a644cab57c4991e0b84ca91b3bc1bc"
+    },
+    {
+      "path": "src/database/recovery.rs",
+      "bytes": 9351,
+      "sha256": "2adf70fdeb4a599ab33f581ea2071fbca4a54a9aedf12523e49a42fcb1d80390"
+    },
+    {
+      "path": "src/engine.rs",
+      "bytes": 121138,
+      "sha256": "68e045cb1c3920691ce00b2758b42789a7b0d0c933527929b27307089883266f"
+    },
+    {
+      "path": "src/eval.rs",
+      "bytes": 28774,
+      "sha256": "36912f98c0146cadb3bb374793774c786c4e71f7cf1649b1c046092b4e433402"
+    },
+    {
+      "path": "src/generation.rs",
+      "bytes": 13239,
+      "sha256": "67d0e80ae3ca0b068cb7377c0095ef2bc8ec08dc55d31c195dcb0d41818514fa"
+    },
+    {
+      "path": "src/golden.rs",
+      "bytes": 23746,
+      "sha256": "80e96f1b4f4953e39c727a280a1f166e23a69a8681bef33a12a06d67178e0776"
+    },
+    {
+      "path": "src/golden/challenges.rs",
+      "bytes": 8549,
+      "sha256": "93a73c0aa1cd9f89ca108434a1d3edb141b0955dee792dc7fd1b80c16deb0281"
+    },
+    {
+      "path": "src/golden/http.rs",
+      "bytes": 7889,
+      "sha256": "698474322b29b8ac8d2cc4d40d082ccca19b15bac850b27fd0de84062b3f0968"
+    },
+    {
+      "path": "src/golden/scoring.rs",
+      "bytes": 8452,
+      "sha256": "6978fc6eac8beb651854d911876663f3e01c4d8d46586d1714b8703defe7b388"
+    },
+    {
+      "path": "src/golden/tests.rs",
+      "bytes": 8682,
+      "sha256": "58dbb8b31e553951bd6e58fbef984d84ef684e0ff15fc7e32377f969f02c2af3"
+    },
+    {
+      "path": "src/golden/trials.rs",
+      "bytes": 11886,
+      "sha256": "52716e2a78857f701f891c7fa7badffcb67c63375b0ff1ede69c32e7335be762"
+    },
+    {
+      "path": "src/governance.rs",
+      "bytes": 13119,
+      "sha256": "0b0679924220c69e08eca026067c8eb141a9327ed20ee3d832ca40eaa24eb3f9"
+    },
+    {
+      "path": "src/governance/recheck.rs",
+      "bytes": 12883,
+      "sha256": "18860c47ffac253214f39332fdf955737edd0c034320728e71c4af7e5958afca"
+    },
+    {
+      "path": "src/install.rs",
+      "bytes": 4897,
+      "sha256": "ea051ad88310b0d3a358fb9245bbf0a06ee34341804e661ef47b2ce9031969c0"
+    },
+    {
+      "path": "src/intake.rs",
+      "bytes": 14505,
+      "sha256": "4d7fc4ade20f4de3e3a263951e63539a066d4ca33dc20fa549a7717d9f13e64a"
+    },
+    {
+      "path": "src/intake/routes.rs",
+      "bytes": 5970,
+      "sha256": "b7f103e80f2ff836dacb71e55585f36e9c59c084e9f4b003fc80f9a4269da186"
+    },
+    {
+      "path": "src/intake/scripts.rs",
+      "bytes": 14356,
+      "sha256": "c7fbdd78d8059e25f504a91d3973ce877733170b0dcbdcc7f184caab2f735416"
+    },
+    {
+      "path": "src/isbar.rs",
+      "bytes": 14787,
+      "sha256": "a46bc30aa53ffb3f2d5382783c9c74c32d596b02ae957047f7e956faf59344cd"
+    },
+    {
+      "path": "src/json.rs",
+      "bytes": 29422,
+      "sha256": "760a6cd2a5db92188ff1e3a4081a3ecdf5905c004043d2a736409b7ab95fd81f"
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 24222,
+      "sha256": "30d8590347603ab696e93992f8f36a4145d6215d48f7025e940d3be6aaa7fffa"
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 11651,
+      "sha256": "11d19a91e3f3dc5be75f0b9b4935566ef68f7dbc16a92dc0a9cb1a38d1ad22e7"
+    },
+    {
+      "path": "src/office.rs",
+      "bytes": 3370,
+      "sha256": "9cec7690561eefd27c0c7bcd5e8a72a83708ba476c29276aa7bf443436769631"
+    },
+    {
+      "path": "src/office/accounts.rs",
+      "bytes": 4524,
+      "sha256": "3822eb601445af42d8d6165eff73c597e60c2eb53b6e1e841f08b9d2242e14ce"
+    },
+    {
+      "path": "src/office/audit.rs",
+      "bytes": 29213,
+      "sha256": "251fdc56d3dbeb6ac8073c99c156f29af202718388255f9ceaac8d07690467eb"
+    },
+    {
+      "path": "src/office/backups.rs",
+      "bytes": 12857,
+      "sha256": "3188e4d7e6c43b0db532950ef31a3ce295952cbed59701f648bb56ec965adaa8"
+    },
+    {
+      "path": "src/office/config.rs",
+      "bytes": 8335,
+      "sha256": "b3fe27bdf07413af8e250548dce0b6bcb1bfb9cbb92bc88096cf536d1004ad99"
+    },
+    {
+      "path": "src/office/health.rs",
+      "bytes": 9967,
+      "sha256": "c5326862ae387f3b08f4307759e8130e61006ab4d9de81cdb957eb0a1a0e9294"
+    },
+    {
+      "path": "src/office/incidents.rs",
+      "bytes": 12123,
+      "sha256": "72015907aff9e22d8232a58e7eef0bd91387451131af18a9196b305c93ea5d0f"
+    },
+    {
+      "path": "src/office/notices.rs",
+      "bytes": 4151,
+      "sha256": "8176e5723d4dda035b7cc4d1267eacfa14ec2456c31b7f454546511895124898"
+    },
+    {
+      "path": "src/office/reviews.rs",
+      "bytes": 11091,
+      "sha256": "d485f2d436c90b39289a5c6485c208d384f9b52907bad7ccf3050216491717d1"
+    },
+    {
+      "path": "src/office/routes.rs",
+      "bytes": 55639,
+      "sha256": "37454521649b88946f13077c06c7d9d92672c9260014e93f1b9f06a2fa1f543b"
+    },
+    {
+      "path": "src/office/routine.rs",
+      "bytes": 3779,
+      "sha256": "3f4df307f99af4169ecd20b0f95581e201082684b6adff12d79516c6ff4e4faa"
+    },
+    {
+      "path": "src/office/tickets.rs",
+      "bytes": 5031,
+      "sha256": "25fe1a47a679a7ba8b0ee40fcec33342a0fb7b8d7fc407ff618ee1358bde4465"
+    },
+    {
+      "path": "src/office/usage.rs",
+      "bytes": 4586,
+      "sha256": "c02d0573c77a5574ac5daec1f8b77174781d77902780645441f42c9c6b442a65"
+    },
+    {
+      "path": "src/questions.rs",
+      "bytes": 14934,
+      "sha256": "188ea35e457870c1e1517b8d2869d87c48278d9cf2d09b6dc5524304e01563fd"
+    },
+    {
+      "path": "src/render.rs",
+      "bytes": 109994,
+      "sha256": "3e4a8d553fbca3fbd8d941f59607dc9083a56982cbae612a409c3dbd4f91fd52"
+    },
+    {
+      "path": "src/render/admin.rs",
+      "bytes": 35622,
+      "sha256": "c4a4c2404f08fce56b2f95ccede85429dba70522020ce58fdf796d82dfc73c5e"
+    },
+    {
+      "path": "src/render/audio.rs",
+      "bytes": 19109,
+      "sha256": "fd7962e444cf7a4d6ce156f1416f16625233114ff6b54a5ad9bb8d1425a19d1c"
+    },
+    {
+      "path": "src/render/audio/contrast.rs",
+      "bytes": 5188,
+      "sha256": "67786ad2fad2899e54dc20f2f5ebeb4b62cb2401c9b389c7423f02acb673273d"
+    },
+    {
+      "path": "src/render/audio/tests.rs",
+      "bytes": 8251,
+      "sha256": "b5843ebde8f26a2ea8f11a893b8a5b170d99e8ae190e809c6c97d6d219516130"
+    },
+    {
+      "path": "src/render/bed.rs",
+      "bytes": 45563,
+      "sha256": "2576511e8970ebade9ceaeb456a41b5788125eb886ee778a6ace7c01d7b9d0bd"
+    },
+    {
+      "path": "src/render/desk.rs",
+      "bytes": 8852,
+      "sha256": "e9b5171ac8bf39e64437335b5a60e8d6dc45cb6a32a6029eb8866729dee2fb99"
+    },
+    {
+      "path": "src/render/golden.rs",
+      "bytes": 13696,
+      "sha256": "34843a4d2b58821401b9ef7409edae0a4d08e4280d5b5fa2eacac531423674c6"
+    },
+    {
+      "path": "src/render/golden/evidence.rs",
+      "bytes": 13098,
+      "sha256": "e1959075dfb538fd42e7135690dea7fc32527e924e852191251d840ef5ddfc44"
+    },
+    {
+      "path": "src/render/golden/overview.rs",
+      "bytes": 20413,
+      "sha256": "12a83d87d85f39504e675a02b041386de0b2602e669c81b99317eb29618a209b"
+    },
+    {
+      "path": "src/render/golden/tests.rs",
+      "bytes": 7938,
+      "sha256": "1758f9c76d1f8a6dac72228f3f428db24f7e5d4c59b7e32f4044f8f078f6d32a"
+    },
+    {
+      "path": "src/render/history.rs",
+      "bytes": 8300,
+      "sha256": "51949ff7cb9bc183a8cc3d8b4fa17ef26cba4a00886e5fe416741c296eb81a79"
+    },
+    {
+      "path": "src/render/intake.rs",
+      "bytes": 18703,
+      "sha256": "5e9f6fccd3c84e53bf09808a18e06884cabdbdb5a5c162c3818bb949f148fba4"
+    },
+    {
+      "path": "src/render/library.rs",
+      "bytes": 10270,
+      "sha256": "a987d431c243046d721a784f94c83adb5db45eacabbf57d0946e0d23d5d382c2"
+    },
+    {
+      "path": "src/render/office.rs",
+      "bytes": 18725,
+      "sha256": "96a03811c137c3e3a52b9f7368cfaecf43949f1f384c4da3af14bcc47d21e158"
+    },
+    {
+      "path": "src/render/office/accounts.rs",
+      "bytes": 10571,
+      "sha256": "e9a43acbe067606a65243bc41f0c9dcf7253a1a370b2ef23fb2d870a2613fafe"
+    },
+    {
+      "path": "src/render/office/ai.rs",
+      "bytes": 14703,
+      "sha256": "24dcae9d6e402ca68522c414c671385ec10e45716fb35d404ae0ad632b7e6710"
+    },
+    {
+      "path": "src/render/office/data.rs",
+      "bytes": 7090,
+      "sha256": "bf15234885d5fb4b90d0f735ab0605decf400bdeb92123fe377915908d33eef9"
+    },
+    {
+      "path": "src/render/office/downtime.rs",
+      "bytes": 6237,
+      "sha256": "a4f94fb51f69e099530643d19a315390382e3f80cfb4af2ce10f1ab8fae9f05e"
+    },
+    {
+      "path": "src/render/office/drafts.rs",
+      "bytes": 17919,
+      "sha256": "5e501c9f9941e6ff1583671284accfd2378ae61a8bd4d892419041e8b048bf24"
+    },
+    {
+      "path": "src/render/office/home.rs",
+      "bytes": 14454,
+      "sha256": "5dbead30d0b4f82de43a32cdbfcbade68f319f7cd9049417ed600f5f8c941654"
+    },
+    {
+      "path": "src/render/office/incidents.rs",
+      "bytes": 14298,
+      "sha256": "9b07325419c909064071d5e0b0c832d55a0464e76105e1436083dc3d63e86f46"
+    },
+    {
+      "path": "src/render/office/log.rs",
+      "bytes": 13724,
+      "sha256": "86470b2919f2a9617d6883c411b5ddab70e019768155e6b802bd79db643ca73e"
+    },
+    {
+      "path": "src/render/office/messages.rs",
+      "bytes": 11926,
+      "sha256": "66991bccc2c657716aca969dcd3e805a6516546d9e5f90b89f19eff642dda538"
+    },
+    {
+      "path": "src/render/office/system.rs",
+      "bytes": 13991,
+      "sha256": "2700cfe63b8e96e06cf915dd8b7841f1e17a79764f5821b98314f51346ef754f"
+    },
+    {
+      "path": "src/render/peer.rs",
+      "bytes": 20388,
+      "sha256": "10dbc0bd84793306cbcb1c1c99e596968adcfa056d31a7cf776d246f427c1de7"
+    },
+    {
+      "path": "src/render/peer/form.rs",
+      "bytes": 4868,
+      "sha256": "83ce325bd346106a59fd184df147bc850d36a64b70068311fc6d2cfab97c07d2"
+    },
+    {
+      "path": "src/render/quality.rs",
+      "bytes": 8130,
+      "sha256": "d938031c6385c61f75d1f19947d8bff997f0311356058bd0b7a5385aa501de7f"
+    },
+    {
+      "path": "src/render/recovery.rs",
+      "bytes": 6100,
+      "sha256": "5edabc3506d36169b59eb13bc57d1ceba7bd76a90b6e3d81e3f1fa8627236212"
+    },
+    {
+      "path": "src/render/replay.rs",
+      "bytes": 8968,
+      "sha256": "e04bee9086188bd27cc5b7f0f10aea65db20bc14321e7d67b7faa5da37b2566c"
+    },
+    {
+      "path": "src/render/shift.rs",
+      "bytes": 13999,
+      "sha256": "69ffc30b19731a9ecc1075ad2d930572647ac18370f50e1f0340c306ac397ac8"
+    },
+    {
+      "path": "src/render/triage.rs",
+      "bytes": 20177,
+      "sha256": "04708db8a194aee5063c133183b50c2d2b15b40158f628836ac8d698d5c34687"
+    },
+    {
+      "path": "src/reports.rs",
+      "bytes": 5819,
+      "sha256": "5c6e1e0a95aa58587c1f319cf725956b6ead6b216c6e0713bdfa7a95d70b60a0"
+    },
+    {
+      "path": "src/safety.rs",
+      "bytes": 9559,
+      "sha256": "60e02c53bf9867a9f79b7223b842a8787bddacfc65413fdde0f09af4587e52ae"
+    },
+    {
+      "path": "src/safety/batch.rs",
+      "bytes": 5187,
+      "sha256": "2c382af7b211c42bcc09c5f8468ecd0a1d77fc1ac3a297f2a9692971410501ee"
+    },
+    {
+      "path": "src/safety/drill.rs",
+      "bytes": 32464,
+      "sha256": "4e9a49000d537aa69cc76689036ee345b43d32a27d7101a68deb2d8b421026a1"
+    },
+    {
+      "path": "src/safety/drill/tests.rs",
+      "bytes": 6641,
+      "sha256": "4cf54d77c28e80733d967d6dbe2dda9299ed76e9aec1e1f5065164187135f778"
+    },
+    {
+      "path": "src/safety/human.rs",
+      "bytes": 37891,
+      "sha256": "ef888cb515d88fff3f50b56867b56a3bf0766f7aaf74b3a021c7527fda748833"
+    },
+    {
+      "path": "src/safety/register.rs",
+      "bytes": 11531,
+      "sha256": "353a89d3d07bc1f7901a7aa208244a3bab4cb3b0ef56dbceedb526e6a18530b4"
+    },
+    {
+      "path": "src/safety/value.rs",
+      "bytes": 13613,
+      "sha256": "b760424648a90bc64801ee6cf7ff93294af7759a84c0cfe2151990f17aac9e29"
+    },
+    {
+      "path": "src/safety/value/metrics.rs",
+      "bytes": 11107,
+      "sha256": "287b6aca6e09ce206249761defb9de98d7893d2b915fa0558ead4bb8336103af"
+    },
+    {
+      "path": "src/safety/value/plan.rs",
+      "bytes": 20122,
+      "sha256": "7d146d4ed24578365ef242dd83ec083bda3a74d9abb11b8547dfba28ae9f175e"
+    },
+    {
+      "path": "src/safety/value/tests.rs",
+      "bytes": 16223,
+      "sha256": "ee47296e181fc4abdff68e3b35120e3b400a0b08d30cadb336d77e5530893b6f"
+    },
+    {
+      "path": "src/voice_install.rs",
+      "bytes": 26263,
+      "sha256": "82392a2593dea925a3a8053c65b64ff5589045211f352a5be2e6bf04c95a0bd2"
+    },
+    {
+      "path": "src/workflow.rs",
+      "bytes": 54102,
+      "sha256": "dee7d6eaa065eb92e92c7bf9b853e5e5fa092b623b6f600e0dafdfc1969efbbc"
+    },
+    {
+      "path": "station.css",
+      "bytes": 159102,
+      "sha256": "5e38263bd49c8b5ac72ede7311933c0b15c861aa6e11848db41411cdec071529"
+    },
+    {
+      "path": "tests/admin_desk.rs",
+      "bytes": 5315,
+      "sha256": "9f94230a674a9f1f2b6bbd7151828ae4fd4e44036b691965c97fc8fac1681263"
+    },
+    {
+      "path": "tests/admin_triage.rs",
+      "bytes": 8692,
+      "sha256": "c77a11282918fc18102ad17976ae457ca2968fe00bdcf67d1dda0ec124f46af6"
+    },
+    {
+      "path": "tests/audio.rs",
+      "bytes": 5119,
+      "sha256": "a6aeaa07b6fb64d2984317e982b6c511a334d41175081dd48cbc69e1da43dd06"
+    },
+    {
+      "path": "tests/common/mod.rs",
+      "bytes": 11405,
+      "sha256": "15ddfe6a59f68617876931aedb7ad270ed2c9fb4035b53a94e9eca6973504f75"
+    },
+    {
+      "path": "tests/continuity.rs",
+      "bytes": 10762,
+      "sha256": "ecdaeca4b84b0dc9b4731fe44de5f36b9fa839c275f7c1572b70eafaf647df9c"
+    },
+    {
+      "path": "tests/continuity430.rs",
+      "bytes": 12915,
+      "sha256": "0d1175d9fa17ca47b9dbea3469e69bdd14bc432ebdab45ba55f014fae3521fb2"
+    },
+    {
+      "path": "tests/critical430.rs",
+      "bytes": 107549,
+      "sha256": "de55b10b5ffbe4ba97f2029394d547a9107724485e6d95f9d6a787a7aa9103e9"
+    },
+    {
+      "path": "tests/fidelity.rs",
+      "bytes": 8811,
+      "sha256": "0793e45b47105130e4a07fd572383639fb8bee91792661047a166a325138bc76"
+    },
+    {
+      "path": "tests/formal_invariants.rs",
+      "bytes": 15289,
+      "sha256": "ef89881ba6c64334a48d4e690b718c8d8e27705d6e18e20bbbbfd8c8aca0f42a"
+    },
+    {
+      "path": "tests/golden.rs",
+      "bytes": 9432,
+      "sha256": "2d8e009822ed8a85afccd6847d9fb22d280e1db653aef5fca7f61840f1654489"
+    },
+    {
+      "path": "tests/history_view.rs",
+      "bytes": 4601,
+      "sha256": "4f4d692988b59034104271aae281f9cf2475a33c6db5f6f824bae1096a12e506"
+    },
+    {
+      "path": "tests/incident430.rs",
+      "bytes": 15278,
+      "sha256": "ad4fb88b472e021b879c6ccba7df5eeb658bb26e120821074984b50e3bae0d81"
+    },
+    {
+      "path": "tests/incidents.rs",
+      "bytes": 18604,
+      "sha256": "8acf403782ca13183443fd9cf8f6398fd0f1b3a397d9ccaef078bf709cbd0a3d"
+    },
+    {
+      "path": "tests/intake.rs",
+      "bytes": 22552,
+      "sha256": "6fc506b38f38b65c8241150a8eba24d1732ec261637ed4872218e1bfdc1f537a"
+    },
+    {
+      "path": "tests/intake_page.rs",
+      "bytes": 19009,
+      "sha256": "b7fbe53a87c948546c2d61808a662ed28dee0754bce825eb3889f554772d624e"
+    },
+    {
+      "path": "tests/llm430.rs",
+      "bytes": 3365,
+      "sha256": "5c469b254b10783f47ec26208e48d54ccd31d973e51c88d792daaefb67a11a46"
+    },
+    {
+      "path": "tests/office.rs",
+      "bytes": 20678,
+      "sha256": "2fd2e25936f0e2965276a61e91dd985d34ef25c9afa713682d51e72731958718"
+    },
+    {
+      "path": "tests/office_bugs.rs",
+      "bytes": 77273,
+      "sha256": "c0402ae050ec21be3611822a19491b5e49e24cfcb50f0e8c8c5f74277d4df195"
+    },
+    {
+      "path": "tests/office_pages.rs",
+      "bytes": 13555,
+      "sha256": "091ed26e2a6ebe0c1f4ffd9ed747f21b96249a5330542da99bd5693982d1148f"
+    },
+    {
+      "path": "tests/office_pages/access.rs",
+      "bytes": 18539,
+      "sha256": "8eb0343dd7545bdc6d941e43d0bd7ace635ceb22bf5027051816af6cdb0f4c47"
+    },
+    {
+      "path": "tests/office_pages/invalid.rs",
+      "bytes": 25906,
+      "sha256": "efc93457df555bee16805cd7a9dda144906133360926f352244ff15b1dd75c14"
+    },
+    {
+      "path": "tests/office_pages/inventory.rs",
+      "bytes": 2998,
+      "sha256": "030945f95c828af423f5eee8355cd840d2206e9bbafe9cbb9a0de0c8d7d61348"
+    },
+    {
+      "path": "tests/office_pages/log.rs",
+      "bytes": 27280,
+      "sha256": "0f7a8071c436b4222acb9dd50269be3247e9cc56d726066f05ee4245ddcfb422"
+    },
+    {
+      "path": "tests/office_pages/operations.rs",
+      "bytes": 20028,
+      "sha256": "50131ccb914184e9bdf11b9c1be61ea3a79288ae9f5d321647a16d213acbe595"
+    },
+    {
+      "path": "tests/office_pages/policy.rs",
+      "bytes": 12952,
+      "sha256": "27795c491745a09fa4b9ceac087542c06e966412f23f86f1cb654ec805c7c681"
+    },
+    {
+      "path": "tests/peer.rs",
+      "bytes": 9740,
+      "sha256": "c8c80afff7699636fc579227b73d98d3bfc527bd94bf0138ad23ca09d6fbecfc"
+    },
+    {
+      "path": "tests/property_tests.rs",
+      "bytes": 37960,
+      "sha256": "8b1d9a1c67623ac8f67ddbe4329cbec28b417bbf8b26ca94add5c9e1e677ab26"
+    },
+    {
+      "path": "tests/questions430.rs",
+      "bytes": 11443,
+      "sha256": "d23771f1b1c3c2d4cf41d04de22449e50a879c2e9bf994053093c9a924342d3d"
+    },
+    {
+      "path": "tests/red_team_v2.rs",
+      "bytes": 10272,
+      "sha256": "56edbe56f35ac20512166b70a55e4055362eaa8f73e7e51adeb244d94570ff4e"
+    },
+    {
+      "path": "tests/restore_reset.rs",
+      "bytes": 21207,
+      "sha256": "dba99db7166ae441e49009564a7558703840d3efa115dfdb7f469f085fb7d8a7"
+    },
+    {
+      "path": "tests/round2.rs",
+      "bytes": 55255,
+      "sha256": "eabc0b1c29e49704d181e6078a1f5dace88687b0d8f22f838ae92d33af4d66c3"
+    },
+    {
+      "path": "tests/round3.rs",
+      "bytes": 35153,
+      "sha256": "f9c798dd5dad148e6a7bfa14043684f377d2e6d88322ef38e2e937e676764000"
+    },
+    {
+      "path": "tests/round4.rs",
+      "bytes": 32578,
+      "sha256": "f1a08611759139419ba92f73bc7386968e6562abf37f43146363a4238cebefc0"
+    },
+    {
+      "path": "tests/round5.rs",
+      "bytes": 41919,
+      "sha256": "adc8f39a79a2439f1e3430dcdd91047a2715be3558ce592c6e4eaaf8684a7d3e"
+    },
+    {
+      "path": "tests/round6.rs",
+      "bytes": 47694,
+      "sha256": "d923891f471dbbd095a047a81eec9ac56ce9a51df2a7e88322762ed27023a75b"
+    },
+    {
+      "path": "tests/safety430.rs",
+      "bytes": 5283,
+      "sha256": "4aa80cc94eac8ba8ed9670ba14b6fe07c96de9ea5aab5cdaf4eebf0d93c84317"
+    },
+    {
+      "path": "tests/shift_view.rs",
+      "bytes": 10960,
+      "sha256": "f498fa4f2dbeaa0439b3ae0c2b18e559f65e04284ee2c50733c8b18220083db8"
+    },
+    {
+      "path": "tests/synthetic_red_team.rs",
+      "bytes": 52716,
+      "sha256": "40454028b32982a535c527a4667bb4a17c88c404279eef623fee58395d33646a"
+    },
+    {
+      "path": "tests/text_limits.rs",
+      "bytes": 12917,
+      "sha256": "2ff12c6ace8be250d40ef3a72ad02994d5c84519b47f455bce0a94786296cd79"
+    },
+    {
+      "path": "tests/v4_workflow.rs",
+      "bytes": 33904,
+      "sha256": "f00a210bf33cd5daf709efe117196e6c73693b6bf7cf4f4de24d101609c1f602"
+    },
+    {
+      "path": "tests/voice_install.rs",
+      "bytes": 4983,
+      "sha256": "7111c2a229dffef81e18718df0e1e3b5d19b61b407342c0da1212d78749fa15b"
+    },
+    {
+      "path": "tests/web_delivery.rs",
+      "bytes": 4291,
+      "sha256": "14fd6931ee062a696531cf8c9dde34554469fc9b9271240fc2df92473d2b514e"
+    },
+    {
+      "path": "tools/release.rs",
+      "bytes": 40504,
+      "sha256": "b2395a7efd8135f7e36ed694a2fd599a5485c2eb667c6b268ed45e37b7002cb4"
+    },
+    {
+      "path": "web/Cargo.lock",
+      "bytes": 6435,
+      "sha256": "892c1d4d7368320f72aae180b92f02fe0f494adedb1c76055ef02f5a2765c4d1"
+    },
+    {
+      "path": "web/Cargo.toml",
+      "bytes": 1078,
+      "sha256": "6d1636a937dbb0f7ecf4893ece3ca9b678e0a45c234ef60f671384259d5dae79"
+    },
+    {
+      "path": "web/src/assessment.rs",
+      "bytes": 8500,
+      "sha256": "6dbd85ada91abf7c4639d7c822398467e1612f26b108c21e6cbd9e009f32a957"
+    },
+    {
+      "path": "web/src/editor.rs",
+      "bytes": 52033,
+      "sha256": "774d05235b2033c20f8e0a2182c3c772e5eb54e06d6b5bff8d3ff91da268a08a"
+    },
+    {
+      "path": "web/src/editor/history.rs",
+      "bytes": 16750,
+      "sha256": "6e0bf070983cd43a055d258cd0be04f3a4636db53b0264bd77ddaa102810ac7d"
+    },
+    {
+      "path": "web/src/editor/timeline.rs",
+      "bytes": 12748,
+      "sha256": "289939256d22a6a9ab4f53f37f00dbc009eef81b534166c1888f4bbbd0a4558f"
+    },
+    {
+      "path": "web/src/history.rs",
+      "bytes": 10419,
+      "sha256": "d2537a6d8707983ccd702faaf49a4160ab0c3e0091356db4e277202781d316d9"
+    },
+    {
+      "path": "web/src/history/state.rs",
+      "bytes": 3420,
+      "sha256": "4d9dcc415d05a4abade2e280829dd3c86ecacd9a291a96dabd5947e3e8011d5a"
+    },
+    {
+      "path": "web/src/lib.rs",
+      "bytes": 39788,
+      "sha256": "6c61732a88d64365d217a08d65e3c5736e64f18e3fbb0a71ec5cd20a9d721282"
+    },
+    {
+      "path": "web/src/peer.rs",
+      "bytes": 35528,
+      "sha256": "a0d6d45bc15eafd18fcbe9cb3230e30a014af744956eabe17b17a48068d71ee9"
+    },
+    {
+      "path": "web/src/reader.rs",
+      "bytes": 10363,
+      "sha256": "4a989669432b772abca34c482017dadbbe7db39a0e3b8fd9577c676434641881"
+    },
+    {
+      "path": "使用說明.txt",
+      "bytes": 46551,
+      "sha256": "7face654cdce3653b6b4ad74fddab61401c16020c48c537d89d5afb7666aaf77"
+    },
+    {
+      "path": "停機備援交班單.html",
+      "bytes": 6108,
+      "sha256": "f5d48e07134d19b4596f64898ebc14c110ac6cb643d23045c85b6ace25250c80"
+    },
+    {
+      "path": "啟動GenAI護理交接班系統.cmd",
+      "bytes": 800,
+      "sha256": "08d2542e74f351fa959f683e66a4647da7249373c5b36e55becc9bd28299e9a8"
+    },
+    {
+      "path": "啟動GenAI護理交接班系統.command",
+      "bytes": 953,
+      "sha256": "3bc0696aa4b2ddb4b4ff5ca7d8744d79ce1085584fe4b0d0e3ee111e24cc4bfd"
+    },
+    {
+      "path": "啟動GenAI護理交接班系統管理後台.cmd",
+      "bytes": 816,
+      "sha256": "4c6baf1b25b2013098a8fda544522cfb2332e7148bb559c80235c1e416929bc3"
+    },
+    {
+      "path": "啟動GenAI護理交接班系統管理後台.command",
+      "bytes": 138,
+      "sha256": "58c60dfcc6512f33645541c78c6cca62c5e2462cf5cf09d078fc498ba38874ef"
+    },
+    {
+      "path": "安裝本機模型.cmd",
+      "bytes": 158,
+      "sha256": "7cdeaaf36a83d14d8f97ea8e15a49b150e65dcfcb781b11d57a01f2af9c1836c"
+    },
+    {
+      "path": "安裝本機模型.command",
+      "bytes": 105,
+      "sha256": "193f9d14a16ce22c767846f79bf0f8ac95b09701be94ff5a213167e76e3c71bd"
+    },
+    {
+      "path": "建立分享壓縮檔.command",
+      "bytes": 77,
+      "sha256": "2b22b49362d4629b7e78f6827571536d777a514b3e4799c7ce768ab027b13b30"
+    },
+    {
+      "path": "模型授權.txt",
+      "bytes": 1084,
+      "sha256": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d"
+    },
+    {
+      "path": "病房交班_臺灣格式合成示例.json",
+      "bytes": 8131,
+      "sha256": "3c5ba2b64081cd78a0ea0404a5721209aaf71b6c81e0039d4d49e9847fc56f0f"
+    },
+    {
+      "path": "第三方套件授權.txt",
+      "bytes": 1857538,
+      "sha256": "4c28a46a77ab52d09c2d920d543bc6078d25b2b6aefc56f849eb2234f00d047a"
+    },
+    {
+      "path": "紅隊測試.md",
+      "bytes": 15618,
+      "sha256": "893d782f57a1c54d538babe860e3829ea270722b48f3813a42a59db710b74587"
+    },
+    {
+      "path": "臺灣交班範例依據.md",
+      "bytes": 8611,
+      "sha256": "5267a4c79f75c58ee384411668dfaed253f8a664e5a3166d18c1b81f73a0d04f"
+    },
+    {
+      "path": "語音模型授權.txt",
+      "bytes": 13717,
+      "sha256": "5effef3e7ea0edf9b822164609db833fa8af7903cdb8f002e9af087b04ef2979"
+    }
+  ]
+}

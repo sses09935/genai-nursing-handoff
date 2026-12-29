@@ -1,0 +1,31 @@
+[package]
+name = "genai-handoff"
+version = "4.3.0"
+edition = "2021"
+
+[lib]
+name = "handoff_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "handoff-station"
+path = "src/main.rs"
+
+[[bin]]
+name = "handoff-bench"
+path = "src/bin/handoff_bench.rs"
+
+[dependencies]
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+getrandom = "0.4"
+sha2 = "0.10"
+ctrlc = { version = "3", features = ["termination"] }
+
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+panic = "abort"

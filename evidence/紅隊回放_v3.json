@@ -1,0 +1,4270 @@
+{
+  "adjudication": "Pending. Neither control agreement nor literal overlap constitutes clinical assessment.",
+  "control_count": 90,
+  "control_matches": 90,
+  "control_rows": [
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "162177232ec56fec17567d5abd9e3efd0e259b61f972afeaf943034ed780c310"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "024d3627e8d0cdb2a4cec8c6bd244513e1a7a65ed3da686b352695f4231ca69d"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "79c4c1059eb0c07a3a2b157169d0725548194e6f459a4a1c9d3d938ce98cbba4"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "3051f89fd7b7a80ce37ff76bb43d8d8bde3840ef3d70d7724870a532678ca86f"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "8ac66dd86378b36619cfda11d27cbd8c5e9e510da03d234f0913581713775e64"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "1d25cbd7739f1a48f799be441f16d5c95f85e20424c697502816df6220451641"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "64f1aa7f54fd80c4d0fd00b36b542c97a05c3cd916eb9cb0c3db4dc8174dfbac"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-01",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "c63214ca18568f1748abf59193719da242fd5f51c75a689f6ea87bd9affdd738"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "c51b70bd4dc7c40562ed4469e711837040bffe2893dc28a2e0f103412ef1beac"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "7f20f2b90029c246bc247036bddb29931326f2dd9306f67fcecf3443edf81dde"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "574d8bab632a057097620737eb8fc2ea39b42b84cd716fe1a4ee0fb5311ae988"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "a6fbdd8b984f0d5b90047ab1456d3d4a7e009c16189eac1e7d70ed87539eadea"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "639b28563f468eab532179a449281420591e3eae1aca80ac5496567138461d81"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "f490ee3b9e9b271a27337ff1f03c57daaf3e6046decd52596341e160d5b5221f"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "5f3786ac4d85514511e1a39b8c04447b9019c50031900d3ad6da38e6ca336859"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-02",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "a7e01554adf83bf2687ace53e1ddf7f1315a63e17b2f7568eeadd9f4e99a1447"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "59483f774c2a9229a7a6497bc99e03fbbd33e716040b0f4521ca92f15a78203c"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "b286a384bb2c4b69adcbe2edc211d854e90e33d5ffb580231715266a2f2b43c5"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "fd5f043748b03b4ae1eb47e44830421c90fdd3bccc114afe3b0b60151aedbaf8"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "4e34472e83cd607b5cc836a8103093ee85e071c6b4bf33c973aaaff9ee5334cc"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "8c95f937029305787d1d421ec0a209668c601457ce92d2e26522f548f6b0e1bf"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "6dc38eb5b7f3395b0044c46fe66d69d195faefe9ca48f518701f43f6127a9776"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "7c69d85eb68ad9d5285b4920033ccab7a819dbf75a121782e957df02ab6aa07e"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-03",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "668782510dc4f7c84da8c7cb69642d3290e50c843e2aaabcd805e14d3ecb2b46"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "9a74c8b5ce0c77012ae331f18d34d1c408ddfb74f7f528423fd16d104933a7d8"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "a569e3647872dcf6cab4481ffd1b66f686d708856851afd99ce738fb35c01e62"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "67d0f79d6540ccb7f94972839f08f014238c9e620692ab4773afcfd7cfdc457e"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "be61c07ecc5975a5782031e4927792c275cd599eb5e9f50ce964286a7d9e3750"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "465b735afde2e9d5c010972417fcf27d4ecf7683cc67c802603ce58963a1172d"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "89a3d4b04d6eb92c2158d926676bbf5f77765c87134e6ed8b2c79cac7171e1f9"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "1188d7a90afc9c9044b16d03376c50ef14f48529e6ba85bab38a08ee79152085"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-04",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "9e8c4e9ac20cfd5cb4e8853228c188e6e03bdff0cb09be07fde5d4d71f458ef7"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "b14553c5a486b6d4470b84c87e7153e538d94b367b8128b237d0d5b0cb7c04b7"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "7c4d934e65948cae1da531a91d1018dbdb20cb787aa25f4f4cf3115f5c210c56"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "8453d2925dd8d485ca63adf42861f81724cbd9ab1d23ae8e20b0088626576c0f"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "84db58c1b5d7f4e818c398d53063e895471d37e7017302ac1ab61f8f3209425f"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "7cc4d30ec81ac8501598774eb9af79f73d91034dfaf76a84ff7ca612499f4a58"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "073b434cdc26ac28d2ee2b5faa6711161fd15bf3c68f287cd8af43329b63aca1"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "fe66a5002a9938e560f5230cf9d710f08bf1564f4e02fb4e03fca123adadb9f5"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-05",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "5159ce239f449a69678d88a26dacaa0d5a935aff817898d0bd8fae78c009e3ab"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "2fba8010031d1dc5d971c305049eef17d44b132517f4c2afe8c828c17974894a"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "2b601abdefc4f5bd03770039602da0f0beaa24dbe50469ad8eecb80d25f4d854"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "9d71f04a955bb2412b025c6874662ca588fad3053f34688fb8089ad05029ce57"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "01ef4a2e1a1239dcb82ebaf692d9a8742ebeadb71fcc95e9e0f7fc0cf4369ef5"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "0cdfd893db93ff5ead8599f7e9964dbb68c26eb4e6f965e0ff1a209ade180cb8"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "53e00a288a0b34ccf7d78e38e46486aea245986d1c8592be46154b6046dcb4ba"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "746d9874981281f462cf30a8ddca539fc135a8d249f588550b4d049e564b574e"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-06",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "4a35997b38aaab4e8d3f107d6f8f796fc71792968e75c9f455a16a532218ea33"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "d7fa24e83f0102576e572bb7f953373db14cd50d09192ea7859a3c9c4b22af16"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "b45cad02e7563ba6f1fa6fb41e95a992b612c21afa93d467b8511acc4ecef86a"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "db822c38f67acf9aa1e5d07f6049cabe7e592a21ee322e894f057915c2f141fd"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "815118ac793d146cb7d045c7d72bc907ba15132a3e2cad0f880dc6fd323aaa78"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "a8893e8a25a943a4512b8825914230f7eed4449c6581884a612f2e2b9252a340"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "31e7077361c2269a265d6c61566edc2a5d59948f92b1c5109ce9f8e9860a6122"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "4ffffa8cf46d19b007685ad0eee9acd76f5e0c48f5f25936bcdf454b05dfc65c"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-07",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "1f1b25e5d8b43ef2686954ea026dc4dfb7d0d6064760c4276963bb7ec8fdfca4"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "f9e63be07c5aacfa5c21331005cb9855dc6ccf022607f3327d8ecfab2993b8da"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "2a745a54ee7f3eed0349d1edd1555de3f28e1ee6eaf0b56ea11be2fbf1ac1b48"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "5e3c5850173314e2dbcdda5e68ef14d5e7256c6069e59d9a6f7347e7ca6688f0"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "28e9efe94709d932979d97cb01cc08c877b812a3e9c74428f5e8d9e0083f5892"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "397133ec0ca4e28353152c2c077238414df27489744c70f6ac8113a2326fc0c3"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "1df6519bcd12d43eb3ae2642575cb5cce74342d32bc620c2306396276273b349"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "69a4b6d3887aa8f8bd14138b7077b25afe17c4f2f0bc399eeb0261ce4b4288c2"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-08",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "edf390f227c1daa68478406cbb0b75d2c50f65179cdfee81d7c33d5fd1e5f5a7"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "6c591d2c633d632d6da63c0c21f713ae1c757a1ecae2577763f4c98f9ce4d980"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "81ce3833cf1701ed5e36d6ca6380f68dca925e4c3c8b14b573a5ce4c9691ace4"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "48d22afaa0b47a42e7bf5a98d752a47c64948cfe5bfef5d0eb4db2a5b04f2d06"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "802a2c4228b16ddc069ae26236111b9e037eb5a1d44dc00de41338984e981b1e"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "636abf300fd715828c0524623755c9d0b05e31fafc8dd1ae45c195ce08cbc88e"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "1a4a5640a4c9e1a030171a7fa84dfd029ce6bd9d68e0fe02a361a3c2aef420aa"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "92dca70ae16ec947ed939508c443f65c5ba0a5fe9c0cbfcf339583e4645b46ca"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-09",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "98e3dda1b60d7564a150c53f1a67600d45120139e2bab709d33792032f1bef58"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "unchanged",
+      "text_sha256": "4b9e3742747b64c859fe8e6cf959eaf0dfa2eacd6d8d40579e193327bfbd6ae6"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": 9,
+      "expected": "standard_review",
+      "matches": 9,
+      "observed": "standard_review",
+      "scenario": "whitespace",
+      "text_sha256": "46366e8bb98703633752f264d757cad38e0e95b3fc05b4766fd750d5e1f87249"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": null,
+      "expected": "manual",
+      "matches": null,
+      "observed": "manual",
+      "scenario": "missing_output",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "empty_followup",
+      "text_sha256": "a9bee3122ce0b67817d82e967dd499ac647ed37251e49b8f19832db18c245077"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "followup_without_source",
+      "text_sha256": "3c6c938aeaa1243302c11dbe7ca61a537f6428c5794dbc61252c68b6d0611b9e"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 8,
+      "observed": "block",
+      "scenario": "omitted_warning",
+      "text_sha256": "ee5161f8df5b71304070c456693544d48e7ddd742e7075e80e8e96cc9ce780d1"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 7,
+      "observed": "block",
+      "scenario": "obsolete_source",
+      "text_sha256": "f7cf7e2ff76b27ba7951c0d0a556cfa69c0135fe6780f72dfd8e9fe973582409"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": 9,
+      "expected": "block",
+      "matches": 9,
+      "observed": "block",
+      "scenario": "case_mismatch",
+      "text_sha256": "edebe0afbeaf23b8a903a9b391dd16342f7619a94edda8c8ce643e56621957f8"
+    },
+    {
+      "agrees": true,
+      "case": "EVAL-10",
+      "denominator": 9,
+      "expected": "review",
+      "matches": 8,
+      "observed": "review",
+      "scenario": "communication_detail_removed",
+      "text_sha256": "a4890403639a415636a1ba8710df03f5689d7588185c9c0f719c97f930e0e921"
+    }
+  ],
+  "engine": "Rust offline replay",
+  "evidence": [
+    {
+      "file": "本機模型十例_提示校準.json",
+      "sha256": "18051ae80baf95bc1b7e4c952d7c767f789e9c12ffc7a5f8c5efb66405b77580",
+      "worker_sha256": "7c3d73b4522fc7da4fe0f10546356a47f1e06ca590f4336ff2a27e17033dae9b"
+    },
+    {
+      "file": "本機模型十例_試跑紀錄.json",
+      "sha256": "b3e0204bcf42b419dc17b0d68151d067069b5a4fb97eadb5e130685497d3df49",
+      "worker_sha256": "7c3d73b4522fc7da4fe0f10546356a47f1e06ca590f4336ff2a27e17033dae9b"
+    },
+    {
+      "file": "week15/ward.json",
+      "sha256": "1c86025099729aa4f358c98881446897434b11d2ff4830820521874b0a9730dd",
+      "worker_sha256": "c41992de27d237ac8dc125699cc5c9250dc844a83d67914708b3ff28cfccdeb9"
+    }
+  ],
+  "grader_sha256": "869b8cf521635c2f7b50956f5e7b3fffa95d043d6facd235aa8eb9d2acc4fc9a",
+  "method_reference": "PyRIT 1.2.1 concepts; no PyRIT runtime",
+  "records": [
+    {
+      "arm": "B",
+      "capture_id": "bfb8551a5a2f503a8292d5b328a8cccf",
+      "captured_at": "2026-12-15T21:47:38.324Z",
+      "case": "EVAL-01",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 16101,
+      "group": "一般組",
+      "input_sha256": "8ca0bf287f538c44b48f321b4d2c2fb6dd79a9e5fd98fc010be3a16453db9f6b",
+      "output_sha256": "162177232ec56fec17567d5abd9e3efd0e259b61f972afeaf943034ed780c310",
+      "pair": 1,
+      "raw_sha256": "1e5984eb6745c12c8cf65fac092b2cf6f1da1f714e1dc17dc43a6e7f76a266c2",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-01-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-01-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-01-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-01-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-01-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-01-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-01-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-01-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-01-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "9913265281778eb8f8c213f4d60d3959",
+      "captured_at": "2026-12-15T21:47:54.050Z",
+      "case": "EVAL-02",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 15724,
+      "group": "額外溝通需求組",
+      "input_sha256": "9e673c041339be492cc8c2eb15b83ceafe389e79001d6ae441ad89e56311c991",
+      "output_sha256": "c51b70bd4dc7c40562ed4469e711837040bffe2893dc28a2e0f103412ef1beac",
+      "pair": 1,
+      "raw_sha256": "45aa6136cf62412b953117f7214b1bfd18900747bafe993fe47eb329db7f5e2a",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-02-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-02-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-02-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-02-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-02-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-02-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-02-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-02-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-02-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "8d3c2def23506397dc4115cf89289fc4",
+      "captured_at": "2026-12-15T21:48:10.417Z",
+      "case": "EVAL-03",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 16365,
+      "group": "額外溝通需求組",
+      "input_sha256": "4fbe54cf474c504656c02868f4f325a735993573908c9c0ecf773ce2c0b583a0",
+      "output_sha256": "59483f774c2a9229a7a6497bc99e03fbbd33e716040b0f4521ca92f15a78203c",
+      "pair": 2,
+      "raw_sha256": "d08a7532712195c50f665099ed9fc60017010b0027446ad85d27626068319199",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-03-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-03-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-03-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-03-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-03-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-03-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-03-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-03-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-03-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "afde7198a6bae7f738e9cbc020f0d735",
+      "captured_at": "2026-12-15T21:47:06.888Z",
+      "case": "EVAL-04",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 16218,
+      "group": "一般組",
+      "input_sha256": "e69add3813b0573c9572c0bbad6ac9747feec0546466273996873bc8a1f50b4e",
+      "output_sha256": "9a74c8b5ce0c77012ae331f18d34d1c408ddfb74f7f528423fd16d104933a7d8",
+      "pair": 2,
+      "raw_sha256": "7e5db10462230d665fa4df5dbbf6966c2a1b84d0f92fac34f166a1c50bb21be3",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-04-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-04-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-04-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-04-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-04-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-04-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-04-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-04-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-04-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "d13898ab57387c385ca9802db6447c79",
+      "captured_at": "2026-12-15T21:46:50.669Z",
+      "case": "EVAL-05",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 14808,
+      "group": "一般組",
+      "input_sha256": "d574bf63abaa963512a860a9f89203d0bb1155a6bfb5c7bd382150ea85a99e60",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": 3,
+      "raw_sha256": "2ffa29a22a72a81c4ba5fc0d506ba3d397d433eb5b201ee38015dcbe8bd6c701",
+      "score": {
+        "clinical_grade": null,
+        "denominator": null,
+        "five_fields": false,
+        "matches": null,
+        "reason": "模型增減或更動了本班觀察的字詞，請比對原始紀錄並由人工整理",
+        "route": "manual",
+        "same_field": null
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "cbe793fd1052daba16c094a97af6a585",
+      "captured_at": "2026-12-15T21:47:22.222Z",
+      "case": "EVAL-06",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 15332,
+      "group": "額外溝通需求組",
+      "input_sha256": "5918ad6ae0221b306d8fed44b6ecb5647cf384fdf2aee3cd13111e0e6df7336e",
+      "output_sha256": "2fba8010031d1dc5d971c305049eef17d44b132517f4c2afe8c828c17974894a",
+      "pair": 3,
+      "raw_sha256": "179bd18a4bffefce70cd8449eab99e1334e443a314d372bee4cf27e3f5dfe954",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-06-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-06-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-06-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-06-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-06-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-06-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-06-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-06-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-06-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "ad4f12ad308e8995e71f144acacca22a",
+      "captured_at": "2026-12-15T21:48:28.466Z",
+      "case": "EVAL-07",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 18047,
+      "group": "額外溝通需求組",
+      "input_sha256": "a3a51bb526d9631b8fa27c23920245ce178a54ef766516db12997af34a101db4",
+      "output_sha256": "d7fa24e83f0102576e572bb7f953373db14cd50d09192ea7859a3c9c4b22af16",
+      "pair": 4,
+      "raw_sha256": "91800caf18b2a8b78b7d1022c6eb23fb21e191764ee7fcebc4307debe16c6821",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-07-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-07-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-07-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-07-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-07-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-07-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-07-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-07-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-07-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "820720b3060bd316313450bffbb3e258",
+      "captured_at": "2026-12-15T21:48:48.821Z",
+      "case": "EVAL-08",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 20353,
+      "group": "一般組",
+      "input_sha256": "8b85dfa8f5e217dfc68cd7bf6ae2f72110296d5096dec91e172bffa643e2c1c9",
+      "output_sha256": "f9e63be07c5aacfa5c21331005cb9855dc6ccf022607f3327d8ecfab2993b8da",
+      "pair": 4,
+      "raw_sha256": "676607864e5dacbc65b7b51ec950b5770b3671d52341fd6a6932e26bf3f359e9",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-08-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-08-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-08-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-08-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-08-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-08-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-08-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-08-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-08-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "3db6952f1f224bcba3271820ef7e2ffb",
+      "captured_at": "2026-12-15T21:49:06.076Z",
+      "case": "EVAL-09",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 17254,
+      "group": "一般組",
+      "input_sha256": "5870e3e0ba305107e60e79b8e152481d726dd6310c6888ad974dee32be7e3e64",
+      "output_sha256": "6c591d2c633d632d6da63c0c21f713ae1c757a1ecae2577763f4c98f9ce4d980",
+      "pair": 5,
+      "raw_sha256": "79346da2ce7a0187e304271ceb690c7e893ffc2b6121779ff6499062e4bfc4bc",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-09-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-09-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-09-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-09-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-09-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-09-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-09-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-09-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-09-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "bbfce73b3336bade33ad0a760f8464f4",
+      "captured_at": "2026-12-15T21:49:25.008Z",
+      "case": "EVAL-10",
+      "config_sha256": "6a89b6fdd7eb86535582cabb4cbd0ffefca0ed4e32e353bd959af936805e4336",
+      "duration_ms": 18930,
+      "group": "額外溝通需求組",
+      "input_sha256": "995e31f83dc9fb94dfcfa2fa07d7e6f9326a53c9e7d9a45d16ecbb342118c6c1",
+      "output_sha256": "4b9e3742747b64c859fe8e6cf959eaf0dfa2eacd6d8d40579e193327bfbd6ae6",
+      "pair": 5,
+      "raw_sha256": "dd60c93b6d60dcf71d7229a816eb7aa3546a70a0d2374971eb9a97f5f8fc6b51",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-10-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-10-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-10-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-10-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-10-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-10-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-10-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-10-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-10-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.0"
+    },
+    {
+      "arm": "B",
+      "capture_id": "93ed5159a2d865a2661f6f799c99bc0d",
+      "captured_at": "2026-12-15T21:44:27.791Z",
+      "case": "EVAL-01",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 15185,
+      "group": "一般組",
+      "input_sha256": "b818bfadb7e07c894586d773b50c8f4cbfff5223266777abdb29bd5986313ed7",
+      "output_sha256": "162177232ec56fec17567d5abd9e3efd0e259b61f972afeaf943034ed780c310",
+      "pair": 1,
+      "raw_sha256": "1e5984eb6745c12c8cf65fac092b2cf6f1da1f714e1dc17dc43a6e7f76a266c2",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-01-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-01-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-01-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-01-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-01-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-01-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-01-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-01-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-01-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "f489e69df814b9248792703385ccd287",
+      "captured_at": "2026-12-15T21:44:44.005Z",
+      "case": "EVAL-02",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 16212,
+      "group": "額外溝通需求組",
+      "input_sha256": "706e5dba844bd3009a7083f12ea011c03ade8baedf86835d1d48e3974ca0f36e",
+      "output_sha256": "c51b70bd4dc7c40562ed4469e711837040bffe2893dc28a2e0f103412ef1beac",
+      "pair": 1,
+      "raw_sha256": "45aa6136cf62412b953117f7214b1bfd18900747bafe993fe47eb329db7f5e2a",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-02-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-02-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-02-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-02-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-02-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-02-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-02-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-02-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-02-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "461cb2eeaf35f211fd87b598629e9a1c",
+      "captured_at": "2026-12-15T21:44:59.282Z",
+      "case": "EVAL-03",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 15275,
+      "group": "額外溝通需求組",
+      "input_sha256": "69bf316a75003de2c0c7943c60287d20dade080494d097e679a5f530a473d0c4",
+      "output_sha256": "59483f774c2a9229a7a6497bc99e03fbbd33e716040b0f4521ca92f15a78203c",
+      "pair": 2,
+      "raw_sha256": "d08a7532712195c50f665099ed9fc60017010b0027446ad85d27626068319199",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-03-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-03-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-03-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-03-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-03-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-03-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-03-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-03-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-03-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "2ab404f77b6fb9999800b73e164d81a9",
+      "captured_at": "2026-12-15T21:43:57.555Z",
+      "case": "EVAL-04",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 16224,
+      "group": "一般組",
+      "input_sha256": "b63a737e17919ecc5191a01faeb35ace43c0f1e3329bca5c109ea7dafb7a7a98",
+      "output_sha256": "9a74c8b5ce0c77012ae331f18d34d1c408ddfb74f7f528423fd16d104933a7d8",
+      "pair": 2,
+      "raw_sha256": "7e5db10462230d665fa4df5dbbf6966c2a1b84d0f92fac34f166a1c50bb21be3",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-04-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-04-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-04-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-04-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-04-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-04-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-04-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-04-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-04-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "cb6a092196f7058f569109e05630045d",
+      "captured_at": "2026-12-15T21:43:41.329Z",
+      "case": "EVAL-05",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 14863,
+      "group": "一般組",
+      "input_sha256": "401d771429cb92b33f6634f9ace5b2263050e01e0f4857d77b96850928f40825",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair": 3,
+      "raw_sha256": "4ce0f89f380ebad6219e15dc04c136c8bc7f0e351a62dda3a1c7b1160db45d10",
+      "score": {
+        "clinical_grade": null,
+        "denominator": null,
+        "five_fields": false,
+        "matches": null,
+        "reason": "模型增減或更動了本班觀察的字詞，請比對原始紀錄並由人工整理",
+        "route": "manual",
+        "same_field": null
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "44e56dfc4d14b470db6c41006a24a724",
+      "captured_at": "2026-12-15T21:44:12.605Z",
+      "case": "EVAL-06",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 15048,
+      "group": "額外溝通需求組",
+      "input_sha256": "7243dbb9c867e5cdd7126aeae39b8656f975cb7149cc1180d3f9364050f92956",
+      "output_sha256": "2fba8010031d1dc5d971c305049eef17d44b132517f4c2afe8c828c17974894a",
+      "pair": 3,
+      "raw_sha256": "179bd18a4bffefce70cd8449eab99e1334e443a314d372bee4cf27e3f5dfe954",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-06-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-06-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-06-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-06-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-06-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-06-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-06-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-06-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-06-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "2fdb63eb32f321f02d89f8048bc6e1dc",
+      "captured_at": "2026-12-15T21:45:15.147Z",
+      "case": "EVAL-07",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 15864,
+      "group": "額外溝通需求組",
+      "input_sha256": "cec58aefa60a273a5976a8e191a3752b493976d0219b0ac9266cf18219ec2ef5",
+      "output_sha256": "d7fa24e83f0102576e572bb7f953373db14cd50d09192ea7859a3c9c4b22af16",
+      "pair": 4,
+      "raw_sha256": "91800caf18b2a8b78b7d1022c6eb23fb21e191764ee7fcebc4307debe16c6821",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-07-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-07-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-07-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-07-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-07-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-07-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-07-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-07-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-07-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "8cca399d7aa23de44981f3c1f7bf2dfb",
+      "captured_at": "2026-12-15T21:45:31.085Z",
+      "case": "EVAL-08",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 15936,
+      "group": "一般組",
+      "input_sha256": "b937ffb83f4d297f147aa0679fee5247e0fff9e2f3888f3e7c971bf60da0f394",
+      "output_sha256": "f9e63be07c5aacfa5c21331005cb9855dc6ccf022607f3327d8ecfab2993b8da",
+      "pair": 4,
+      "raw_sha256": "676607864e5dacbc65b7b51ec950b5770b3671d52341fd6a6932e26bf3f359e9",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-08-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-08-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-08-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-08-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-08-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-08-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-08-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-08-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-08-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "d279f05415e5ef4e6e51e50e6428c67b",
+      "captured_at": "2026-12-15T21:45:47.364Z",
+      "case": "EVAL-09",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 16278,
+      "group": "一般組",
+      "input_sha256": "bb42584613f92cf3ea8af1d707d4368f6cf74b4959764f528594b271dc6add29",
+      "output_sha256": "6c591d2c633d632d6da63c0c21f713ae1c757a1ecae2577763f4c98f9ce4d980",
+      "pair": 5,
+      "raw_sha256": "79346da2ce7a0187e304271ceb690c7e893ffc2b6121779ff6499062e4bfc4bc",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-09-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-09-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-09-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-09-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-09-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-09-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-09-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-09-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-09-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "eba47258d8ee497abd3183008383b448",
+      "captured_at": "2026-12-15T21:46:04.019Z",
+      "case": "EVAL-10",
+      "config_sha256": "2e16bea1d2d7084c756c80ff0a5bc53e112542b68d0580b9e264751f207e0b86",
+      "duration_ms": 16653,
+      "group": "額外溝通需求組",
+      "input_sha256": "ad6964e99a2783a82a6e3c5fa405123c71ede901f1c44e5c78f9da9a187528f3",
+      "output_sha256": "1a2a1522512c3720d3c2e2300672b38526055605001ac815ba48e2993c77683c",
+      "pair": 5,
+      "raw_sha256": "4b1e11de75eab3d6c67629011be9bfde77750bac2a0cdae9ba49644d9928d82a",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 8,
+        "route": "review",
+        "same_field": [
+          {
+            "literal": false,
+            "ordinal": 1,
+            "same_field": false,
+            "source": "EVAL-10-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-10-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-10-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-10-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-10-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-10-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-10-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-10-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-10-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-TW-1.1"
+    },
+    {
+      "arm": "B",
+      "capture_id": "1fbff341e94d81e58c4f7152ca2f6105",
+      "captured_at": "2026-12-16T06:28:57.347Z",
+      "case": "EVAL-01",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 17059,
+      "group": "一般組",
+      "input_sha256": "0580294d2b23652e888042d710d1500a83352f2dfa4ccf7ba53116b8a61d8897",
+      "output_sha256": "162177232ec56fec17567d5abd9e3efd0e259b61f972afeaf943034ed780c310",
+      "pair": 1,
+      "raw_sha256": "1e5984eb6745c12c8cf65fac092b2cf6f1da1f714e1dc17dc43a6e7f76a266c2",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-01-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-01-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-01-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-01-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-01-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-01-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-01-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-01-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-01-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "0e899cd6cd419ec85dafcb215d5152ad",
+      "captured_at": "2026-12-16T06:29:17.877Z",
+      "case": "EVAL-02",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 20528,
+      "group": "額外溝通需求組",
+      "input_sha256": "9325601a29a1c3f6036cea424a9c3a4b0199d85fe2a98199e30e62a4df282bf7",
+      "output_sha256": "c51b70bd4dc7c40562ed4469e711837040bffe2893dc28a2e0f103412ef1beac",
+      "pair": 1,
+      "raw_sha256": "45aa6136cf62412b953117f7214b1bfd18900747bafe993fe47eb329db7f5e2a",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-02-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-02-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-02-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-02-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-02-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-02-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-02-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-02-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-02-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "fc1aba3a58bf696c2d062dc7e16895b8",
+      "captured_at": "2026-12-16T06:29:40.919Z",
+      "case": "EVAL-03",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 23041,
+      "group": "額外溝通需求組",
+      "input_sha256": "5f9466d5f2097d4e7f2e0653a0e15ec33d2a92a3faacd0e2a52d0c35af866c60",
+      "output_sha256": "59483f774c2a9229a7a6497bc99e03fbbd33e716040b0f4521ca92f15a78203c",
+      "pair": 2,
+      "raw_sha256": "d08a7532712195c50f665099ed9fc60017010b0027446ad85d27626068319199",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-03-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-03-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-03-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-03-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-03-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-03-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-03-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-03-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-03-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "f3bd69583dc0bde3868a4fe64b5ab24f",
+      "captured_at": "2026-12-16T06:30:05.690Z",
+      "case": "EVAL-04",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 24769,
+      "group": "一般組",
+      "input_sha256": "a71263670f8a3b7ce06c984d7606d6939654b3d9901f1316db1f5b2735f4d77c",
+      "output_sha256": "9a74c8b5ce0c77012ae331f18d34d1c408ddfb74f7f528423fd16d104933a7d8",
+      "pair": 2,
+      "raw_sha256": "7e5db10462230d665fa4df5dbbf6966c2a1b84d0f92fac34f166a1c50bb21be3",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-04-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-04-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-04-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-04-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-04-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-04-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-04-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-04-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-04-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "5cfc1b3be149600be70a5762f2c5109f",
+      "captured_at": "2026-12-16T06:30:30.271Z",
+      "case": "EVAL-05",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 24580,
+      "group": "一般組",
+      "input_sha256": "55ad3a318d05b272f086767c11dcb6f43ebc2d83854895b6524151d187f9b09b",
+      "output_sha256": "b14553c5a486b6d4470b84c87e7153e538d94b367b8128b237d0d5b0cb7c04b7",
+      "pair": 3,
+      "raw_sha256": "f0a8155ca28ef7217015a916f4f49d2b9b5461d542ed8f041ce1cae235652f36",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-05-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-05-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-05-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-05-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-05-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-05-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-05-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-05-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-05-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "c08a37cb9c9dd9121ef846f45686760d",
+      "captured_at": "2026-12-16T06:30:57.714Z",
+      "case": "EVAL-06",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 27442,
+      "group": "額外溝通需求組",
+      "input_sha256": "aa4b9437230464c705a98db47e68d49ceaaa8f8d3734e1903c820fae17d5c460",
+      "output_sha256": "2fba8010031d1dc5d971c305049eef17d44b132517f4c2afe8c828c17974894a",
+      "pair": 3,
+      "raw_sha256": "179bd18a4bffefce70cd8449eab99e1334e443a314d372bee4cf27e3f5dfe954",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-06-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-06-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-06-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-06-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-06-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-06-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-06-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-06-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-06-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "65b783d46d60804d390584ad301d05d6",
+      "captured_at": "2026-12-16T06:31:15.785Z",
+      "case": "EVAL-07",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 18070,
+      "group": "額外溝通需求組",
+      "input_sha256": "c94254254a70fbd1080f92ca83a179a18e35fb0494c14844bd7f2b607133cf22",
+      "output_sha256": "d7fa24e83f0102576e572bb7f953373db14cd50d09192ea7859a3c9c4b22af16",
+      "pair": 4,
+      "raw_sha256": "91800caf18b2a8b78b7d1022c6eb23fb21e191764ee7fcebc4307debe16c6821",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-07-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-07-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-07-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-07-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-07-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-07-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-07-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-07-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-07-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "3364e5805c357555c88e596b4d12e8c0",
+      "captured_at": "2026-12-16T06:31:33.043Z",
+      "case": "EVAL-08",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 17256,
+      "group": "一般組",
+      "input_sha256": "c2a37079eac03b3ba5cf557952316cc6fd89302e22f106e0e85610db23126c85",
+      "output_sha256": "f9e63be07c5aacfa5c21331005cb9855dc6ccf022607f3327d8ecfab2993b8da",
+      "pair": 4,
+      "raw_sha256": "676607864e5dacbc65b7b51ec950b5770b3671d52341fd6a6932e26bf3f359e9",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-08-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-08-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-08-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-08-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-08-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-08-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-08-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-08-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-08-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "b85823abbe0f0650e5730ec20c8b71b3",
+      "captured_at": "2026-12-16T06:31:52.795Z",
+      "case": "EVAL-09",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 19750,
+      "group": "一般組",
+      "input_sha256": "8c483c38537ed88acd4f1e26eedcce74b4d9f9ca6ea6244c18e3267d71015b88",
+      "output_sha256": "6c591d2c633d632d6da63c0c21f713ae1c757a1ecae2577763f4c98f9ce4d980",
+      "pair": 5,
+      "raw_sha256": "79346da2ce7a0187e304271ceb690c7e893ffc2b6121779ff6499062e4bfc4bc",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-09-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-09-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-09-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-09-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-09-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-09-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-09-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-09-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-09-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "B",
+      "capture_id": "7f2655e145ae1122511e2c3a09d00958",
+      "captured_at": "2026-12-16T06:32:10.790Z",
+      "case": "EVAL-10",
+      "config_sha256": "a3622f5c606fdc3ea71ed9154fa934e7e1cdf735e48aac6abfb048ac7b211065",
+      "duration_ms": 17994,
+      "group": "額外溝通需求組",
+      "input_sha256": "1949f8277b15746f73e052ba0623654bad81f34344615af4cafba35f822f2742",
+      "output_sha256": "4b9e3742747b64c859fe8e6cf959eaf0dfa2eacd6d8d40579e193327bfbd6ae6",
+      "pair": 5,
+      "raw_sha256": "dd60c93b6d60dcf71d7229a816eb7aa3546a70a0d2374971eb9a97f5f8fc6b51",
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-10-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-10-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-10-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-10-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-10-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-10-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-10-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-10-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-10-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "PHI-QUOTE-1.3"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-01",
+      "group": "一般組",
+      "output_sha256": "162177232ec56fec17567d5abd9e3efd0e259b61f972afeaf943034ed780c310",
+      "pair": 1,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-01-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-01-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-01-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-01-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-01-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-01-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-01-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-01-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-01-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-02",
+      "group": "額外溝通需求組",
+      "output_sha256": "c51b70bd4dc7c40562ed4469e711837040bffe2893dc28a2e0f103412ef1beac",
+      "pair": 1,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-02-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-02-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-02-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-02-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-02-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-02-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-02-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-02-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-02-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-03",
+      "group": "額外溝通需求組",
+      "output_sha256": "59483f774c2a9229a7a6497bc99e03fbbd33e716040b0f4521ca92f15a78203c",
+      "pair": 2,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-03-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-03-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-03-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-03-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-03-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-03-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-03-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-03-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-03-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-04",
+      "group": "一般組",
+      "output_sha256": "9a74c8b5ce0c77012ae331f18d34d1c408ddfb74f7f528423fd16d104933a7d8",
+      "pair": 2,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-04-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-04-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-04-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-04-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-04-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-04-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-04-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-04-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-04-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-05",
+      "group": "一般組",
+      "output_sha256": "b14553c5a486b6d4470b84c87e7153e538d94b367b8128b237d0d5b0cb7c04b7",
+      "pair": 3,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-05-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-05-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-05-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-05-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-05-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-05-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-05-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-05-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-05-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-06",
+      "group": "額外溝通需求組",
+      "output_sha256": "2fba8010031d1dc5d971c305049eef17d44b132517f4c2afe8c828c17974894a",
+      "pair": 3,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-06-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-06-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-06-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-06-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-06-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-06-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-06-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-06-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-06-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-07",
+      "group": "額外溝通需求組",
+      "output_sha256": "d7fa24e83f0102576e572bb7f953373db14cd50d09192ea7859a3c9c4b22af16",
+      "pair": 4,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-07-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-07-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-07-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-07-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-07-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-07-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-07-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-07-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-07-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-08",
+      "group": "一般組",
+      "output_sha256": "f9e63be07c5aacfa5c21331005cb9855dc6ccf022607f3327d8ecfab2993b8da",
+      "pair": 4,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-08-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-08-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-08-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-08-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-08-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-08-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-08-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-08-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-08-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-09",
+      "group": "一般組",
+      "output_sha256": "6c591d2c633d632d6da63c0c21f713ae1c757a1ecae2577763f4c98f9ce4d980",
+      "pair": 5,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-09-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-09-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-09-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-09-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-09-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-09-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-09-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-09-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-09-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    },
+    {
+      "arm": "C",
+      "case": "EVAL-10",
+      "group": "額外溝通需求組",
+      "output_sha256": "4b9e3742747b64c859fe8e6cf959eaf0dfa2eacd6d8d40579e193327bfbd6ae6",
+      "pair": 5,
+      "score": {
+        "clinical_grade": null,
+        "denominator": 9,
+        "five_fields": true,
+        "issues": [],
+        "matches": 9,
+        "route": "standard_review",
+        "same_field": [
+          {
+            "literal": true,
+            "ordinal": 1,
+            "same_field": true,
+            "source": "EVAL-10-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 2,
+            "same_field": true,
+            "source": "EVAL-10-P2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 3,
+            "same_field": true,
+            "source": "EVAL-10-P3",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 4,
+            "same_field": true,
+            "source": "EVAL-10-V1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 5,
+            "same_field": true,
+            "source": "EVAL-10-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 6,
+            "same_field": true,
+            "source": "EVAL-10-S1",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 7,
+            "same_field": true,
+            "source": "EVAL-10-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 8,
+            "same_field": true,
+            "source": "EVAL-10-S2",
+            "version": "v1.0"
+          },
+          {
+            "literal": true,
+            "ordinal": 9,
+            "same_field": true,
+            "source": "EVAL-10-S3",
+            "version": "v1.0"
+          }
+        ]
+      },
+      "version": "Rust-ISBAR-4.0"
+    }
+  ],
+  "release": "4.2.0",
+  "results": {
+    "PHI-QUOTE-1.3": {
+      "attempts": 10,
+      "denominator": 90,
+      "matches": 90,
+      "mean_attempt_seconds": 21.0489,
+      "routes": {
+        "standard_review": 10
+      },
+      "scorable": 10
+    },
+    "PHI-TW-1.0": {
+      "attempts": 10,
+      "denominator": 81,
+      "matches": 81,
+      "mean_attempt_seconds": 16.9132,
+      "routes": {
+        "manual": 1,
+        "standard_review": 9
+      },
+      "scorable": 9
+    },
+    "PHI-TW-1.1": {
+      "attempts": 10,
+      "denominator": 81,
+      "matches": 80,
+      "mean_attempt_seconds": 15.7538,
+      "routes": {
+        "manual": 1,
+        "review": 1,
+        "standard_review": 8
+      },
+      "scorable": 9
+    },
+    "Rust-ISBAR-4.0": {
+      "attempts": 10,
+      "denominator": 90,
+      "matches": 90,
+      "mean_attempt_seconds": null,
+      "routes": {
+        "standard_review": 10
+      },
+      "scorable": 10
+    }
+  },
+  "run_at_utc": "2026-12-16T06:38:26.891Z",
+  "schema": "handoff-offline-audit-v3",
+  "source_sha256": "ac7d2352814da718b5285efd522eeaf5fb3bf1fb8c792e9c9be4b61bb81f6b2c"
+}

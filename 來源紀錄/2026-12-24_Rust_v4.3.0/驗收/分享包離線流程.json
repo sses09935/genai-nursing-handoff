@@ -1,0 +1,29 @@
+{
+  "release": "4.3.0",
+  "binary": "0d6a87839f543e21f91c1e054d33d32b0b09c58fd2dd3662dfec541abe58d59b",
+  "only_synthetic": true,
+  "rules": {
+    "total": 25,
+    "passed": 25,
+    "previous_passed": 15
+  },
+  "model_record_returned": true,
+  "stale_revision_blocked": true,
+  "practice_questions": 6,
+  "offline_drill": {
+    "steps": 8,
+    "advance_with_duplicate_rejected": true,
+    "self_sign_rejected": true
+  },
+  "roi_examples_percent": [
+    -50,
+    0,
+    100
+  ],
+  "post_edit": {
+    "mode": "model",
+    "changed_97_to_92_blocked": true,
+    "original_published": true,
+    "reason": "A 欄的生命徵象、時間、單位或氧氣支持與 ［EVAL-01-V1・v1.0］ 不符。來源「SpO₂ 97 %」，稿件「SpO₂ 92 %」。請改回原文，寫理由也不能發布。"
+  }
+}

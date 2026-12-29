@@ -1,0 +1,64 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "14:05",
+      "id": "U1",
+      "role": "病人",
+      "text": "我坐起來會暈，坐好後就好了。"
+    }
+  ],
+  "codes": [
+    "conflict"
+  ],
+  "elapsed_ms": 30743,
+  "error": "",
+  "excluded": [
+    {
+      "id": "U2",
+      "why": "同一事項有不同時段，請核對有效版本。"
+    },
+    {
+      "id": "U3",
+      "why": "同一事項有不同時段，請核對有效版本。"
+    }
+  ],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": true,
+    "hits": 2,
+    "missed": [],
+    "model_ok": true,
+    "pass": true,
+    "routing_ok": true,
+    "source_ok": true,
+    "total": 2
+  },
+  "id": "G11",
+  "input_quality": {
+    "matched": 3,
+    "missing": 0,
+    "role_errors": 0,
+    "text_errors": 0,
+    "turns": 3
+  },
+  "input_tokens": 116,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 14,
+  "owner": "排程承辦與交班護理師",
+  "policy": "對話核對 1.2",
+  "projection": "我坐起來會暈，坐好後就好了。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>我坐起來會暈，坐好後就好了。<|end|><|assistant|>",
+  "raw": "我坐起來會暈，坐好後就好了。",
+  "reasons": [
+    "同一事項有不同時段，請核對有效版本。"
+  ],
+  "registered": false,
+  "route": "轉人",
+  "run_id": "561bc4097e56ba5d50623f0b5aeab3de",
+  "started": "2026-12-24T03:27:52.028Z",
+  "summary": "14:05 病人　我坐起來會暈，坐好後就好了。〔U1〕",
+  "trial": 3
+}

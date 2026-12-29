@@ -1,0 +1,238 @@
+--- a/src/handoff.rs
++++ b/src/handoff.rs
+@@ -140,11 +140,27 @@
+         .filter(|v| !v.is_empty())
+         .ok_or("無引用編號")?;
+     s.tap(sel)?;
+-    s.wait("dialog[open].source-reader")?;
++    // 2026-12-28 起，來源欄在旁時直接標出那一筆。單欄版面仍開視窗。
++    s.wait_for(
++        "!!document.querySelector('dialog[open].source-reader,.nd-source[data-cited]')",
++        "引用原文出現",
++    )?;
+     s.settle(100)?;
++    if s.count("dialog[open]")? == 0 {
++        let marked = s.evaluate(&format!(
++            "document.querySelector('.nd-source[data-cited]').dataset.id==={} && document.activeElement===document.querySelector({})",
++            json!(id),
++            json!(sel)
++        ))?;
++        return verify(marked == true, "旁邊的來源欄標錯，或焦點離開引用");
++    }
+     verify(text(s, ".source-meta")?.contains(id), "引用編號不符")
+ }
+-fn close(s: &mut Session) -> Result<()> {
++fn close(s: &mut Session, sel: &str) -> Result<()> {
++    if s.count("dialog[open]")? == 0 {
++        s.tap(sel)?;
++        return s.wait_for("!document.querySelector('.nd-source[data-cited]')", "再點一次取消標示");
++    }
+     s.tap("[data-close]")?;
+     s.wait_for("!document.querySelector('dialog[open]')", "已返回輸入稿")?;
+     s.settle(125)
+@@ -261,10 +277,10 @@
+                 self.change(t, "source", sel, &c)?;
+             }
+         }
+-        close(self.s)?;
++        close(self.s, ".isbar-field:has([data-isbar-field=R]) .isbar-ref")?;
+         verify(
+-            self.s.count("[data-isbar-field=R]:focus")? == 1,
+-            "原欄應取回焦點",
++            self.s.count("[data-isbar-field=R]:focus,.isbar-field:has([data-isbar-field=R]) .isbar-ref:focus")? == 1,
++            "應停在原欄或原引用",
+         )?;
+         self.step("citation+return")?;
+         let area = "textarea[data-isbar-field=R]";
+@@ -315,11 +331,13 @@
+         for key in ["medication", "allergy", "pending", "followup"] {
+             check(self.s, key)?;
+         }
++        // 改稿加了一句來源沒有的話，發布時要寫依據。
++        self.s.fill("[name=reviewNote]", "N01 已和下一班當面核對")?;
+         sign(self.s, "approve")?;
+         self.step("check+publish")?;
+         login_next(self.s, "[data-check=read]")?;
+         cite(self.s, ".nd-stage-card [data-cite-id]")?;
+-        close(self.s)?;
++        close(self.s, ".nd-stage-card [data-cite-id]")?;
+         self.step("recipient citation")?;
+         check(self.s, "read")?;
+         sign(self.s, "accept")?;
+@@ -342,7 +360,14 @@
+         self.shot("follow")?;
+         self.step("record follow-up")?;
+         self.s.login(true)?;
+-        nav(self.s, "a[data-nav=kpi]", ".ke-workspace")?;
++        // 2026-12-29 起，窄螢幕的後台選單收在「選單」裡，要先打開。
++        let folded = self.s.evaluate("getComputedStyle(document.querySelector('.o-side')).display==='none'")?;
++        if folded == true {
++            self.s.tap(".o-menu > summary")?;
++            nav(self.s, ".o-menu a[data-nav=kpi]", ".ke-workspace")?;
++        } else {
++            nav(self.s, ".o-side a[data-nav=kpi]", ".ke-workspace")?;
++        }
+         self.s.go(&format!(
+             "/admin/kpi/{id}?batch=Touch&scope=template&attempt=1"
+         ))?;
+@@ -378,7 +403,7 @@
+                 text(self.s, "dialog.source-reader[open]")?.contains("盤尼西林過敏"),
+                 "回查來源應保留盤尼西林過敏",
+             )?;
+-            close(self.s)?;
++            close(self.s, &button)?;
+             citations.push(json!({"version":version,"source":"EVAL-04-S2","allergyVisible":true}));
+         }
+         allergy["citationChecks"] = json!(citations);
+--- a/src/verify.rs
++++ b/src/verify.rs
+@@ -98,7 +98,7 @@
+     }
+     let mode = field(&summary["plan"], "mode")?;
+     if mode != "gallery" {
+-        check(summary["version"] == "4.2.1", "驗收結果須由 4.2.1 產生")?;
++        check(summary["version"] == "4.3.0", "驗收結果須由 4.3.0 產生")?;
+     }
+     if !matches!(mode, "live3" | "fallback1" | "gallery") {
+         check(
+@@ -389,7 +389,7 @@
+                 }
+                 steps += list.len();
+                 if category == "handoff" {
+-                    if summary["version"] == "4.2.1" {
++                    if summary["version"] == "4.3.0" {
+                         let cases = array(row, "replay")?;
+                         check(
+                             cases.len() == 2
+@@ -437,7 +437,7 @@
+                         reload_controls += 1;
+                     }
+                     for t in array(row, "transitions")? {
+-                        if summary["version"] == "4.2.1" {
++                        if summary["version"] == "4.3.0" {
+                             check(
+                                 t["sameUrl"] == true
+                                     && t["originBefore"].is_number()
+@@ -469,7 +469,7 @@
+                     "可視寬度與配置不合",
+                 )?;
+                 *per_page.entry(page.to_owned()).or_default() += 1;
+-                if summary["version"] == "4.2.1" {
++                if summary["version"] == "4.3.0" {
+                     let f = &row["shift"];
+                     match page {
+                         k if crate::admin::extra(k) => check(
+--- a/src/workflow.rs
++++ b/src/workflow.rs
+@@ -482,7 +482,7 @@
+         self.stage(&format!("reset-{scope}"));
+         self.station.verify()?;
+         self.s.go(&format!(
+-            "/admin/dashboard?previewScope={scope}&previewMode=handoff-and-timer"
++            "/admin/data?previewScope={scope}&previewMode=handoff-and-timer"
+         ))?;
+         self.s
+             .wait("form[action='/admin/reset'] [data-reset-token]")?;
+@@ -511,7 +511,7 @@
+             .tap("form[action='/admin/reset'] [data-reset-submit]")?;
+         self.s.wait("#reset-recovery [data-restore-preview]")?;
+         self.s.ready()?;
+-        self.s.wait_for("location.pathname==='/admin/dashboard'&&new URL(location.href).searchParams.get('msg')?.includes('已完成清除')&&document.body.innerText.includes('已完成清除')","清除後回到管理頁並出現成功訊息")?;
++        self.s.wait_for("location.pathname==='/admin/data'&&new URL(location.href).searchParams.get('msg')?.includes('已完成清除')&&document.body.innerText.includes('已完成清除')","清除後回到管理頁並出現成功訊息")?;
+         let changed = scenes(self.s)?;
+         let mut expected = before.clone();
+         for (id, v) in expected.as_object_mut().ok_or("床位進度不存在")? {
+@@ -554,7 +554,7 @@
+         self.s
+             .wait("body[data-ui=ready]:has([data-bed-phase]):not(:has([data-restore-token]))")?;
+         self.s.ready()?;
+-        self.s.wait_for("location.pathname==='/admin/dashboard'&&new URL(location.href).searchParams.get('msg')?.includes('已還原清除前進度')&&document.body.innerText.includes('已還原清除前進度')","還原後回到管理頁並出現成功訊息")?;
++        self.s.wait_for("location.pathname==='/admin/data'&&new URL(location.href).searchParams.get('msg')?.includes('已還原清除前進度')&&document.body.innerText.includes('已還原清除前進度')","還原後回到管理頁並出現成功訊息")?;
+         self.s.center("#reset-recovery")?;
+         self.image(&format!("restored-{scope}"))?;
+         require(
+--- a/src/station.rs
++++ b/src/station.rs
+@@ -141,7 +141,7 @@
+         if j["app"] != "handoff-station"
+             || j["apiVersion"] != 1
+             || j["site"] != self.expected
+-            || j["release"] != "4.2.1"
++            || j["release"] != "4.3.0"
+         {
+             return Err("驗收站不符，拒絕操作".into());
+         }
+--- a/src/peer.rs
++++ b/src/peer.rs
+@@ -166,7 +166,7 @@
+             && result["week"] == 15
+             && result["group"] == 5
+             && result["partner"] == 6
+-            && result["release"] == "4.2.1",
++            && result["release"] == "4.3.0",
+         "自填進度版本、狀態與核對條件",
+     )?;
+     check(
+--- a/src/admin.rs
++++ b/src/admin.rs
+@@ -2,7 +2,7 @@
+ use crate::driver::{Result, Session};
+ use serde_json::{json, Value as V};
+ pub const PAGES: [(&str, &str, &str); 3] = [
+-    ("desk", "管理台", "/admin/dashboard"),
++    ("desk", "驗收結果", "/admin/class"),
+     ("triage", "待處理篩選", "/admin/triage?filter=needs"),
+     ("speech", "六句轉寫對照", "/admin/speech"),
+ ];
+--- a/src/peer/patch.rs
++++ b/src/peer/patch.rs
+@@ -4,7 +4,7 @@
+ use std::{fs, io::Write};
+ const OLD: &[u8] = include_bytes!("../../fixtures/governance-4.2.0.json");
+ const OLD_HASH: &str = "7f8bbd91604f8e881c78516fbbc23eaa95023375d9f87e46ae62bb450cda44ed";
+-const DESK: &str = "/admin/dashboard#local-work";
++const DESK: &str = "/admin/class#local-work";
+ 
+ pub(crate) fn read_dashboard(s: &mut Session) -> Result<V> {
+     s.wait("[data-peer-dashboard]")?;
+@@ -92,7 +92,7 @@
+     let current = val(s, "#peer-export")?;
+     let current_doc: V = serde_json::from_str(&current)?;
+     check(
+-        current_doc["fields"] == changed["fields"] && current_doc["release"] == "4.2.1",
++        current_doc["fields"] == changed["fields"] && current_doc["release"] == "4.3.0",
+         "選檔前進度已改變",
+     )?;
+     save(&p1, current.as_bytes())?;
+@@ -122,11 +122,11 @@
+     let historic = dashboard(s, 6, false)?;
+     path(s, GOV)?;
+     verify_book(s, &old)?;
+-    picker(s, &p1, "4.2.1", 1, true)?;
++    picker(s, &p1, "4.3.0", 1, true)?;
+     verify_book(s, changed)?;
+     let after = dashboard(s, 1, true)?;
+     Ok(
+-        json!({"sourceVersions":["4.2.0","4.2.1"],"rejectedUnsupported":true,"sameFileTwice":true,
++        json!({"sourceVersions":["4.2.0","4.3.0"],"rejectedUnsupported":true,"sameFileTwice":true,
+         "cancelPreserved":true,"fieldsCompared":45,"dashboardBefore":before,"dashboardLegacy":historic,"dashboardAfter":after,
+         "oldSha256":OLD_HASH,"currentSha256":digest(&p1)?,"badSha256":digest(&bad)?,"fileSelections":4,"nativeDialog":false}),
+     )
+@@ -149,7 +149,7 @@
+     )?;
+     let data = &steps[17]["observed"]["nativeFiles"];
+     check(
+-        data["sourceVersions"] == json!(["4.2.0", "4.2.1"])
++        data["sourceVersions"] == json!(["4.2.0", "4.3.0"])
+             && data["cancelPreserved"] == true
+             && data["rejectedUnsupported"] == true
+             && data["sameFileTwice"] == true
+@@ -175,7 +175,7 @@
+     )?;
+     for (name, key, release) in [
+         ("previous.json", "oldSha256", "4.2.0"),
+-        ("current.json", "currentSha256", "4.2.1"),
++        ("current.json", "currentSha256", "4.3.0"),
+         ("unsupported.json", "badSha256", "unsupported"),
+     ] {
+         let f = folder.join(name);

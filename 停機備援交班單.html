@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停機備援交班單 · GenAI護理交接班系統</title>
+<style>
+@page{size:A4;margin:13mm 14mm}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:182mm;padding:8mm 4mm;color:#1f1a26;background:#fff;font:12.5pt/1.6 "PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif}
+h1{font-size:19pt;line-height:1.3;margin:0 0 2mm}
+h2{font-size:13.5pt;margin:5mm 0 1.5mm}
+p{margin:0 0 2mm}
+.count{float:right;font-size:12.5pt;font-weight:400;line-height:2}
+.note{color:#4d4658;font-size:11.5pt}
+table{width:100%;border-collapse:collapse;margin:0 0 3mm}
+th,td{border:.35mm solid #6f6579;padding:1.6mm 2mm;text-align:left;vertical-align:top}
+th{background:#efe9f6;font-weight:650}
+.steps th:first-child,.steps td:first-child{width:9mm;text-align:center}
+.steps th:nth-child(3),.steps td:nth-child(3){width:33mm}
+.steps th:nth-child(4),.steps td:nth-child(4){width:42mm}
+.sheet{break-before:page}
+.head,.end{table-layout:fixed}
+.head th{width:33mm}
+.head td,.end td{height:11mm}
+.fields th{width:36mm}
+.fields td{height:27mm}
+.fields .tall td{height:37mm}
+.fields .short td{height:auto}
+.fields small{display:block;font-weight:400;font-size:10.5pt;line-height:1.45}
+.box{white-space:nowrap;margin-right:4mm}
+.end th{width:26mm}
+@media screen{.sheet{margin-top:10mm;padding-top:8mm;border-top:.5mm dashed #a79db3}}
+@media print{body{padding:0;max-width:none}th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<section aria-labelledby="steps-title">
+<h1 id="steps-title">系統打不開時，改用紙本交班</h1>
+<p>這份檔案不必啟動系統就能開啟和列印。平時先印好放在護理站，第二頁每床一張。</p>
+<p class="note">合成教學用，請填代碼與職稱，不寫姓名。標示「單位填寫」的欄位要在正式使用前由機構核定。</p>
+<table class="steps">
+<thead><tr><th scope="col">序</th><th scope="col">做什麼</th><th scope="col">誰負責</th><th scope="col">留下什麼</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>停止操作系統，抄下畫面訊息。畫面上的草稿不當作交班依據。</td><td>發現的護理師</td><td>停機時間、畫面訊息</td></tr>
+<tr><td>2</td><td>通知當班主管與資訊窗口。主管不在時找代理人。</td><td>發現的護理師</td><td>事件編號、通知時間</td></tr>
+<tr><td>3</td><td>每床填一張交班單，內容取自床邊紀錄與原始文件。查不到的寫「待確認」和原因。</td><td>交班護理師</td><td>每床一張</td></tr>
+<tr><td>4</td><td>逐床當面交班。接班者複述過敏、待回報結果和下一步。</td><td>交班與接班護理師</td><td>雙方代碼、時間</td></tr>
+<tr><td>5</td><td>復機後依「事件編號＋床號」補登。一張只補登一次，補完立刻勾選。</td><td>主管指定的補登者</td><td>補登時間、代碼</td></tr>
+<tr><td>6</td><td>由另一個人核對張數，找出漏補、重複和沒有人負責的待辦。</td><td>補登者以外的人</td><td>對帳時間、代碼</td></tr>
+</tbody>
+</table>
+<h2>發現重大錯漏時</h2>
+<p>過敏、用藥、危急值漏寫或寫錯時，先口頭通知接班者和當班主管，再補紀錄。對方沒有在時限內回覆，就找代理人。</p>
+<table class="head">
+<tbody>
+<tr><th scope="row">當班主管</th><td></td><th scope="row">代理人</th><td></td></tr>
+<tr><th scope="row">資訊窗口</th><td></td><th scope="row">聯絡方式</th><td></td></tr>
+<tr><th scope="row">通報時限（單位填寫）</th><td>　　　分鐘內</td><th scope="row">人工可撐多久（單位填寫）</th><td>　　　　小時<br><span class="box">□ 演練實測</span><span class="box">□ 估計</span></td></tr>
+</tbody>
+</table>
+<p class="note">還沒有演練過的數字請勾「估計」。管理後台的「事故演練」可以逐床記錄通知、簽收和對帳，演練後把結果填回這裡。</p>
+</section>
+
+<section class="sheet" aria-labelledby="form-title">
+<h1 id="form-title">停機備援交班單<span class="count">第　　張／共　　張</span></h1>
+<table class="head">
+<tbody>
+<tr><th scope="row">事件編號</th><td></td><th scope="row">床號或代碼</th><td></td></tr>
+<tr><th scope="row">日期與班別</th><td></td><th scope="row">資料截至</th><td>　　　：</td></tr>
+<tr><th scope="row">停機前狀態</th><td colspan="3"><span class="box">□ 待發布</span><span class="box">□ 已發布，第　　版</span><span class="box">□ 已承接</span><span class="box">□ 已撤回或更正</span></td></tr>
+</tbody>
+</table>
+<table class="fields">
+<tbody>
+<tr><th scope="row">I　病人識別<small>年齡、性別、主要問題</small></th><td></td></tr>
+<tr><th scope="row">S　目前狀況<small>本班變化與發生時間</small></th><td></td></tr>
+<tr><th scope="row">B　過去病史<small>用藥變動、過敏</small></th><td><span class="box">過敏　□ 無紀錄　□ 已確認無已知過敏　□ 有</span></td></tr>
+<tr class="tall"><th scope="row">A　護理評估<small>生命徵象與測量時間、管路、傷口、溝通需求</small></th><td></td></tr>
+<tr class="tall"><th scope="row">R　接班追蹤<small>待回報結果、負責人、期限</small></th><td></td></tr>
+<tr class="short"><th scope="row">交班前核對</th><td><span class="box">□ 用藥變動</span><span class="box">□ 過敏紀錄</span><span class="box">□ 待回報結果</span><span class="box">□ 追蹤安排</span></td></tr>
+</tbody>
+</table>
+<table class="end">
+<tbody>
+<tr><th scope="row">交班者</th><td>代碼　　　　　　時間</td><th scope="row">接班者</th><td>代碼　　　　　　時間<br>□ 已複述重點</td></tr>
+<tr><th scope="row">復機補登</th><td>代碼　　　　　　時間<br>□ 已補登，請勿再補</td><th scope="row">對帳</th><td>代碼　　　　　　時間<br>□ 沒有漏補或重複</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</body>
+</html>

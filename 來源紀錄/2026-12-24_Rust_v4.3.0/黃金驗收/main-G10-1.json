@@ -1,0 +1,68 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "14:00",
+      "id": "U1",
+      "role": "病人",
+      "text": "今天喝了六百毫升的水。"
+    },
+    {
+      "at": "14:25",
+      "id": "U3",
+      "role": "護理師",
+      "text": "另有一杯尿尚未計入。"
+    }
+  ],
+  "codes": [
+    "role",
+    "text"
+  ],
+  "elapsed_ms": 17813,
+  "error": "",
+  "excluded": [
+    {
+      "id": "U2",
+      "why": "說話者與已核對的來源角色不同，請對回該句。 文字、數字或否定語意與來源不一致，先回查原句。"
+    }
+  ],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": true,
+    "hits": 2,
+    "missed": [],
+    "model_ok": true,
+    "pass": true,
+    "routing_ok": true,
+    "source_ok": true,
+    "total": 2
+  },
+  "id": "G10",
+  "input_quality": {
+    "matched": 2,
+    "missing": 0,
+    "role_errors": 1,
+    "text_errors": 1,
+    "turns": 3
+  },
+  "input_tokens": 112,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 10,
+  "owner": "交班護理師",
+  "policy": "對話核對 1.2",
+  "projection": "今天喝了六百毫升的水。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>今天喝了六百毫升的水。<|end|><|assistant|>",
+  "raw": "今天喝了六百毫升的水。",
+  "reasons": [
+    "說話者與已核對的來源角色不同，請對回該句。",
+    "文字、數字或否定語意與來源不一致，先回查原句。"
+  ],
+  "registered": false,
+  "route": "轉人",
+  "run_id": "d72e82e8025c1176573be41792538f63",
+  "started": "2026-12-24T03:18:12.993Z",
+  "summary": "14:00 病人　今天喝了六百毫升的水。〔U1〕\n14:25 護理師　另有一杯尿尚未計入。〔U3〕",
+  "trial": 1
+}

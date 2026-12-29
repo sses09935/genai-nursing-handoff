@@ -1,0 +1,63 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "14:20",
+      "id": "U1",
+      "role": "病人",
+      "text": "我深呼吸的時候右胸會痛，坐著的時候不喘。"
+    },
+    {
+      "at": "14:22",
+      "id": "U2",
+      "role": "護理師",
+      "text": "胸部檢查已經做完，正式報告還沒回來。"
+    },
+    {
+      "at": "14:28",
+      "id": "U3",
+      "role": "醫師",
+      "text": "請確認報告回來了沒有。"
+    }
+  ],
+  "codes": [],
+  "elapsed_ms": 18768,
+  "error": "",
+  "excluded": [],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": true,
+    "hits": 4,
+    "missed": [],
+    "model_ok": true,
+    "pass": true,
+    "routing_ok": true,
+    "source_ok": true,
+    "total": 4
+  },
+  "id": "G01",
+  "input_quality": {
+    "matched": 3,
+    "missing": 0,
+    "role_errors": 0,
+    "text_errors": 0,
+    "turns": 3
+  },
+  "input_tokens": 122,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 20,
+  "owner": "交班護理師",
+  "policy": "逐句檢查 1.0",
+  "projection": "我深呼吸的時候右胸會痛，坐著的時候不喘。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>我深呼吸的時候右胸會痛，坐著的時候不喘。<|end|><|assistant|>",
+  "raw": "我深呼吸的時候右胸會痛，坐著的時候不喘。",
+  "reasons": [],
+  "registered": false,
+  "route": "覆核",
+  "run_id": "8375f9d9f39dad1690aeb420bff9cfd3",
+  "started": "2026-12-24T03:13:00.582Z",
+  "summary": "14:20 病人　我深呼吸的時候右胸會痛，坐著的時候不喘。〔U1〕\n14:22 護理師　胸部檢查已經做完，正式報告還沒回來。〔U2〕\n14:28 醫師　請確認報告回來了沒有。〔U3〕",
+  "trial": 1
+}

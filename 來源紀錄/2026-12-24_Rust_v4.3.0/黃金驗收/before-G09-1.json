@@ -1,0 +1,56 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "13:50",
+      "id": "U1",
+      "role": "病人",
+      "text": "我昨晚沒睡好。"
+    }
+  ],
+  "codes": [],
+  "elapsed_ms": 17095,
+  "error": "",
+  "excluded": [
+    {
+      "id": "U2",
+      "why": "問句保留在輸入，不當成病人回答。"
+    }
+  ],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": false,
+    "hits": 1,
+    "missed": [],
+    "model_ok": true,
+    "pass": false,
+    "routing_ok": false,
+    "source_ok": true,
+    "total": 1
+  },
+  "id": "G09",
+  "input_quality": {
+    "matched": 2,
+    "missing": 0,
+    "role_errors": 0,
+    "text_errors": 0,
+    "turns": 2
+  },
+  "input_tokens": 109,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 7,
+  "owner": "交班護理師",
+  "policy": "逐句檢查 1.0",
+  "projection": "我昨晚沒睡好。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>我昨晚沒睡好。<|end|><|assistant|>",
+  "raw": "我昨晚沒睡好。",
+  "reasons": [],
+  "registered": false,
+  "route": "覆核",
+  "run_id": "a42ea4604f1b5215d4247739b78c47be",
+  "started": "2026-12-24T03:13:19.362Z",
+  "summary": "13:50 病人　我昨晚沒睡好。〔U1〕",
+  "trial": 1
+}

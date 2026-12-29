@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="交接泳道流程" id="s4WnXpH6gdr5HP6VKeok">
+    <mxGraphModel dx="2641" dy="1671" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1466" pageHeight="1440" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacing=0;fontSize=38;fontColor=#152F38;fontStyle=1;strokeColor=none;fillColor=none;" value="GenAI護理交接班系統" vertex="1">
+          <mxGeometry height="49" width="1370" x="36" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" parent="1" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacing=0;fontSize=19;fontColor=#46606B;fontStyle=0;strokeColor=none;fillColor=none;" value="泳道流程圖｜單一成人一般病房・合成案例試作" vertex="1">
+          <mxGeometry height="30" width="1370" x="37" y="71" as="geometry" />
+        </mxCell>
+        <mxCell id="outgoing" parent="1" style="swimlane;horizontal=1;startSize=49;collapsible=0;recursiveResize=0;container=1;rounded=0;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;fontSize=20;fontStyle=1;align=center;fontColor=#152F38;fillColor=#DFEEE8;swimlaneFillColor=#F3F8F5;strokeColor=#C7D9D5;strokeWidth=1.2;" value="交班護理師" vertex="1">
+          <mxGeometry height="1200" width="338" x="36" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="outgoing" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#FFFFFF;strokeColor=#C7D9D5;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#152F38&quot;&gt;設定交接範圍&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#46606B;margin-top:4px&quot;&gt;選定案例、班別與資料截點&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="238" x="49" y="77" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" parent="outgoing" style="rhombus;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=center;fontSize=16;fontStyle=1;fontColor=#106656;fillColor=#E3F4EC;strokeColor=#8CB8AA;strokeWidth=1.6;" value="H1 生成前&lt;br&gt;來源齊備且一致？" vertex="1">
+          <mxGeometry height="83" width="208" x="64" y="167" as="geometry" />
+        </mxCell>
+        <mxCell id="repair" parent="outgoing" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#FFF7E8;strokeColor=#E3C89D;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#80521A&quot;&gt;暫停生成並釐清&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#644722;margin-top:4px&quot;&gt;補齊缺漏、排除矛盾，再核對來源。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="238" x="49" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="outgoing" style="rhombus;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=center;fontSize=16;fontStyle=1;fontColor=#106656;fillColor=#E3F4EC;strokeColor=#8CB8AA;strokeWidth=1.6;" value="H2 發布前&lt;br&gt;草稿覆核通過？" vertex="1">
+          <mxGeometry height="91" width="222" x="57" y="391" as="geometry" />
+        </mxCell>
+        <mxCell id="edit" parent="outgoing" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#FFF7E8;strokeColor=#E3C89D;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#80521A&quot;&gt;修訂、退回或拒用草稿&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#644722;margin-top:4px&quot;&gt;修正後由交班護理師重新覆核。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="69" width="238" x="49" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="manual" parent="outgoing" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#FFF7E8;strokeColor=#E3C89D;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#80521A&quot;&gt;改回人工交班&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#644722;margin-top:4px&quot;&gt;保留原輸入。遲到回覆&lt;br&gt;不得覆寫人工確認稿。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="85" width="238" x="49" y="623" as="geometry" />
+        </mxCell>
+        <mxCell id="release" parent="outgoing" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#E3F4EC;strokeColor=#94BEB0;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#106656&quot;&gt;確認並發布交班稿&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#46606B;margin-top:4px&quot;&gt;輸入本人工作識別碼後發布。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="238" x="49" y="753" as="geometry" />
+        </mxCell>
+        <mxCell id="start-h1" edge="1" parent="outgoing" source="start" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2.45;strokeColor=#106656;fontColor=#106656;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="h1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h1-repair" edge="1" parent="outgoing" source="h1" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#996C30;fontColor=#996C30;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="repair" value="否">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="repair-retry" edge="1" parent="outgoing" source="repair" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#8D7148;fontColor=#8D7148;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="start" value="再核對">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="27" y="314" />
+              <mxPoint x="27" y="110.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h2-edit" edge="1" parent="outgoing" source="h2" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#996C30;fontColor=#996C30;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="edit" value="否">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edit-recheck" edge="1" parent="outgoing" source="edit" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#8D7148;fontColor=#8D7148;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="h2" value="修正後重核">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="316" y="546.5" />
+              <mxPoint x="316" y="436.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edit-manual" edge="1" parent="outgoing" source="edit" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#996C30;fontColor=#996C30;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="manual" value="拒用">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h2-release" edge="1" parent="outgoing" source="h2" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2.45;strokeColor=#106656;fontColor=#106656;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="release" value="是">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="26" y="436.5" />
+              <mxPoint x="26" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="system" parent="1" style="swimlane;horizontal=1;startSize=49;collapsible=0;recursiveResize=0;container=1;rounded=0;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;fontSize=20;fontStyle=1;align=center;fontColor=#152F38;fillColor=#E4F0F8;swimlaneFillColor=#F4F8FB;strokeColor=#C7D9D5;strokeWidth=1.2;" value="GenAI 系統" vertex="1">
+          <mxGeometry height="1200" width="338" x="388" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="draft" parent="system" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#E3F1FA;strokeColor=#A7C8DA;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#194E68&quot;&gt;整理交班草稿&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#284B5D;margin-top:4px&quot;&gt;逐項附來源，標示缺漏或矛盾。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="81" width="242" x="48" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="timeout" parent="system" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#FFF7E8;strokeColor=#E3C89D;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#80521A&quot;&gt;生成逾時或中斷&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#644722;margin-top:4px&quot;&gt;逾 60 秒即停止等待。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="242" x="48" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="review-criteria" parent="system" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#F8FBFE;strokeColor=#C5D9E5;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#365564&quot;&gt;發布前必核欄位&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#46606B;margin-top:4px&quot;&gt;用藥變動、過敏、待回報結果&lt;br&gt;與追蹤安排。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="83" width="242" x="48" y="407" as="geometry" />
+        </mxCell>
+        <mxCell id="source-change" parent="system" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#F8FBFE;strokeColor=#C5D9E5;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#365564&quot;&gt;來源更新時保留舊版&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#46606B;margin-top:4px&quot;&gt;標出受影響內容，交由&lt;br&gt;交班護理師回到 H2 重核。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="83" width="242" x="48" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="draft-timeout" edge="1" parent="system" source="draft" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#996C30;fontColor=#996C30;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="timeout" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="incoming" parent="1" style="swimlane;horizontal=1;startSize=49;collapsible=0;recursiveResize=0;container=1;rounded=0;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;fontSize=20;fontStyle=1;align=center;fontColor=#152F38;fillColor=#DFEEE8;swimlaneFillColor=#F3F8F5;strokeColor=#C7D9D5;strokeWidth=1.2;" value="接班護理師" vertex="1">
+          <mxGeometry height="1200" width="338" x="740" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="read" parent="incoming" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#FFFFFF;strokeColor=#C7D9D5;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#152F38&quot;&gt;閱讀確認版交接稿&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#46606B;margin-top:4px&quot;&gt;核對重要資訊，提出疑點。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74" width="238" x="50" y="753" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="incoming" style="rhombus;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=center;fontSize=16;fontStyle=1;fontColor=#106656;fillColor=#E3F4EC;strokeColor=#8CB8AA;strokeWidth=1.6;" value="H3 承接與執行&lt;br&gt;疑點已釐清？" vertex="1">
+          <mxGeometry height="86" width="210" x="64" y="857" as="geometry" />
+        </mxCell>
+        <mxCell id="clarify" parent="incoming" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#FFF7E8;strokeColor=#E3C89D;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#80521A&quot;&gt;與交班者釐清差異&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#644722;margin-top:4px&quot;&gt;若有改稿，先回 H2 核准新版。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="69" width="238" x="50" y="972" as="geometry" />
+        </mxCell>
+        <mxCell id="accept" parent="incoming" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#E3F4EC;strokeColor=#94BEB0;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#106656&quot;&gt;確認承接&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#46606B;margin-top:4px&quot;&gt;輸入本人工作識別碼後承接。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="238" x="50" y="1102" as="geometry" />
+        </mxCell>
+        <mxCell id="read-h3" edge="1" parent="incoming" source="read" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2.45;strokeColor=#106656;fontColor=#106656;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="h3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h3-clarify" edge="1" parent="incoming" source="h3" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#996C30;fontColor=#996C30;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="clarify" value="否">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="clarify-read" edge="1" parent="incoming" source="clarify" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#8D7148;fontColor=#8D7148;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="read" value="釐清後重核">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="311" y="1006.5" />
+              <mxPoint x="311" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="h3-accept" edge="1" parent="incoming" source="h3" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2.45;strokeColor=#106656;fontColor=#106656;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="accept" value="是">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-11" as="offset" />
+            <Array as="points">
+              <mxPoint x="29" y="900" />
+              <mxPoint x="29" y="1137" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="executor" parent="1" style="swimlane;horizontal=1;startSize=49;collapsible=0;recursiveResize=0;container=1;rounded=0;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;fontSize=20;fontStyle=1;align=center;fontColor=#152F38;fillColor=#E9EFF1;swimlaneFillColor=#F5F8F8;strokeColor=#C7D9D5;strokeWidth=1.2;" value="待辦實際執行者" vertex="1">
+          <mxGeometry height="1200" width="338" x="1092" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="complete" parent="executor" style="rounded=1;absoluteArcSize=1;arcSize=13;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacingLeft=13;spacingRight=9;strokeWidth=1.35;fillColor=#E3F4EC;strokeColor=#94BEB0;fontColor=#152F38;" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#106656&quot;&gt;實際完成後更新待辦&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#46606B;margin-top:4px&quot;&gt;記錄完成時間與結果。&lt;br&gt;事項未完成則保留待辦。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="240" x="49" y="1095" as="geometry" />
+        </mxCell>
+        <mxCell id="status" parent="1" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacing=0;fontSize=17;fontColor=#152F38;fontStyle=1;strokeColor=none;fillColor=none;" value="三項狀態分開記錄｜交班內容已覆核、接班已承接、待辦已執行完成" vertex="1">
+          <mxGeometry height="33" width="1394" x="36" y="1331" as="geometry" />
+        </mxCell>
+        <mxCell id="reference" parent="1" style="text;html=1;whiteSpace=wrap;verticalAlign=middle;fontFamily=PingFang TC;align=left;spacing=0;fontSize=14;fontColor=#46606B;fontStyle=0;strokeColor=none;fillColor=none;" value="依據｜本案提案流程及 HO-DEMO-001 v1.0 §2–§5。60 秒為試作暫定門檻。" vertex="1">
+          <mxGeometry height="27" width="1394" x="36" y="1374" as="geometry" />
+        </mxCell>
+        <mxCell id="h1-draft" edge="1" parent="1" source="h1" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2.45;strokeColor=#106656;fontColor=#106656;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="draft" value="是，交班者按下生成">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="draft-h2" edge="1" parent="1" source="draft" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2.45;strokeColor=#106656;fontColor=#106656;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.78;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="h2" value="回傳草稿">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+            <Array as="points">
+              <mxPoint x="406" y="350.18" />
+              <mxPoint x="406" y="490" />
+              <mxPoint x="204" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="timeout-manual" edge="1" parent="1" source="timeout" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#996C30;fontColor=#996C30;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="manual" value="交回人工">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="3" y="-11" as="offset" />
+            <Array as="points">
+              <mxPoint x="704" y="442" />
+              <mxPoint x="704" y="784.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="release-read" edge="1" parent="1" source="release" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2.45;strokeColor=#106656;fontColor=#106656;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="read" value="提供已覆核稿">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="accept-complete" edge="1" parent="1" source="accept" style="edgeStyle=segmentEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2.45;strokeColor=#106656;fontColor=#106656;fontFamily=PingFang TC;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="complete" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

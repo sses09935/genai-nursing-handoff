@@ -1,0 +1,63 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "14:12",
+      "id": "U1",
+      "role": "病人",
+      "text": "我吃完午餐後上腹悶痛，沒有吐。"
+    },
+    {
+      "at": "14:14",
+      "id": "U2",
+      "role": "病人",
+      "text": "請安排越南語口譯。"
+    },
+    {
+      "at": "14:30",
+      "id": "U3",
+      "role": "護理師",
+      "text": "內視鏡室還沒有回覆報到時間。"
+    }
+  ],
+  "codes": [],
+  "elapsed_ms": 16960,
+  "error": "",
+  "excluded": [],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": true,
+    "hits": 4,
+    "missed": [],
+    "model_ok": true,
+    "pass": true,
+    "routing_ok": true,
+    "source_ok": true,
+    "total": 4
+  },
+  "id": "G03",
+  "input_quality": {
+    "matched": 3,
+    "missing": 0,
+    "role_errors": 0,
+    "text_errors": 0,
+    "turns": 3
+  },
+  "input_tokens": 117,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 15,
+  "owner": "交班護理師",
+  "policy": "對話核對 1.2",
+  "projection": "我吃完午餐後上腹悶痛，沒有吐。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>我吃完午餐後上腹悶痛，沒有吐。<|end|><|assistant|>",
+  "raw": "我吃完午餐後上腹悶痛，沒有吐。",
+  "reasons": [],
+  "registered": false,
+  "route": "覆核",
+  "run_id": "884c6d0c82fe69ff1a1ea3901c744380",
+  "started": "2026-12-24T03:16:08.706Z",
+  "summary": "14:12 病人　我吃完午餐後上腹悶痛，沒有吐。〔U1〕\n14:14 病人　請安排越南語口譯。〔U2〕\n14:30 護理師　內視鏡室還沒有回覆報到時間。〔U3〕",
+  "trial": 1
+}

@@ -1,0 +1,63 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "14:08",
+      "id": "U1",
+      "role": "病人",
+      "text": "我下午上腹灼熱，午餐吃了半碗飯。"
+    },
+    {
+      "at": "14:09",
+      "id": "U2",
+      "role": "護理師",
+      "text": "過敏紀錄為盤尼西林過敏。"
+    },
+    {
+      "at": "14:32",
+      "id": "U3",
+      "role": "護理師",
+      "text": "胃鏡已登記，仍待報到通知。"
+    }
+  ],
+  "codes": [],
+  "elapsed_ms": 17628,
+  "error": "",
+  "excluded": [],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": true,
+    "hits": 4,
+    "missed": [],
+    "model_ok": true,
+    "pass": true,
+    "routing_ok": true,
+    "source_ok": true,
+    "total": 4
+  },
+  "id": "G04",
+  "input_quality": {
+    "matched": 3,
+    "missing": 0,
+    "role_errors": 0,
+    "text_errors": 0,
+    "turns": 3
+  },
+  "input_tokens": 119,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 17,
+  "owner": "交班護理師",
+  "policy": "對話核對 1.2",
+  "projection": "我下午上腹灼熱，午餐吃了半碗飯。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>我下午上腹灼熱，午餐吃了半碗飯。<|end|><|assistant|>",
+  "raw": "我下午上腹灼熱，午餐吃了半碗飯。",
+  "reasons": [],
+  "registered": false,
+  "route": "覆核",
+  "run_id": "f21f36e5d0bf51013f77a2f0fcbd4b5b",
+  "started": "2026-12-24T03:21:03.400Z",
+  "summary": "14:08 病人　我下午上腹灼熱，午餐吃了半碗飯。〔U1〕\n14:09 護理師　過敏紀錄為盤尼西林過敏。〔U2〕\n14:32 護理師　胃鏡已登記，仍待報到通知。〔U3〕",
+  "trial": 2
+}

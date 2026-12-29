@@ -1,0 +1,16 @@
+[package]
+name = "handoff-inference"
+version = "4.3.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+candle-core = "0.11.1"
+candle-nn = "=0.11.1"
+candle-transformers = "0.11.1"
+tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+strip = true

@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper,scheme=plain]{ctexart}
+\usepackage[top=1.6cm,bottom=1.6cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{amsmath,booktabs,array,xcolor,hyperref}
+\usepackage{enumitem}\setlist{itemsep=.15em,topsep=.3em,parsep=.1em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.5em}\sloppy
+\definecolor{ink}{HTML}{37352F}\definecolor{link}{HTML}{075EA8}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=ink,pdftitle={讓本機模型少抄錯字}}
+\color{ink}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\begin{center}{\LARGE 讓本機模型少抄錯字}\\[.4em]{\large 權重空間編程在護理交班系統的實驗紀錄}\\[.6em]{\small 2026 年 12 月 28 日}\end{center}
+
+\section{先看結果}
+本機模型抄寫病況句時，偶爾會把字寫錯，例如把「家屬」寫成「家屿」。我們只改模型的一個矩陣，沒有重新訓練。拿 152 句沒看過的句子測，抄錯的從 19 句降到 8 句，沒有弄壞任何一句。
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+沒看過的句子 & 句數 & 改之前抄錯 & 改之後抄錯 & 修好 & 弄壞\\
+\midrule
+第一份 & 72 & 6 & 3 & 3 & 0\\
+第二份 & 80 & 13 & 5 & 8 & 0\\
+\midrule
+合計 & 152 & 19 & 8 & 11 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+修好的 11 句裡，有 4 句是「家屬」，其餘是「邊緣」「皮膚」「周圍」「囈語」「沙啞」等。原本抄對的 133 句，改完後全部仍然抄對。如果這個改動其實沒有用，11 句變化全部剛好往好的方向走，機率大約千分之一（雙尾符號檢定，$p=2/2^{11}\approx 0.001$）。其中 4 句是同一種錯字，句與句並非完全獨立，所以這個數字只能說明這一批句子。
+
+還有 8 句沒有修好，例如「綠」寫成「綬」、「憂」寫成「憾」、「後」寫成簡體的「后」、「便」多寫一次。
+
+\textbf{系統自己的句子沒有改善。}交班系統實際會送進模型的有 23 句，改之前抄錯 1 句，就是 01 床的「少量白痰」寫成「少量白痠」。改完仍然錯這一句，其他 22 句都對。這 23 句和系統文件有關，不算沒看過的句子，所以不列入上表。
+
+\textbf{現行交班系統沒有換成改過的模型。}系統本來就會逐字比對，抄錯就攔下並轉人工。
+
+\section{為什麼會抄錯}
+交班系統請本機模型替一句病況補標點，字不能動。模型 Phi-4-mini 沒有替每個中文字準備一個完整的代號，常用字有 5{,}401 個，其中 3{,}672 個（68\%）要拆成兩段以上。例如：
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+字 & 前半段 & 後半段 & 說明\\
+\midrule
+痰 & \code{E7 97} & \code{B0} & 前半段相同\\
+痠 & \code{E7 97} & \code{A0} & 只差後半段\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+模型寫完前半段後，要從 64 種以上的後半段裡選一個。選錯就變成另一個字，「白痰」於是寫成「白痠」。已有研究指出，這種不完整的半段遇到少見的組合時容易出錯（Jang 等人，2025）。152 句裡抄錯的 19 句，有 14 句屬於這一種，另有 4 句寫成簡體字，1 句多寫一個「便」。
+
+我們檢查了 920 句調整用的句子，有 27 個位置在後半段選錯。用沒有參與計算的句子驗證，這 27 個位置裡，正確答案在模型內部排第一的有 24 個，其餘 3 個排第二或第三。也就是說，模型多半「知道」該寫哪個字，只是最後一步推得不夠用力。
+
+\section{改了什麼，怎麼算}
+做法參考權重空間編程，也就是直接讀寫模型的權重，不重新訓練（Takehi 等人，2026）。只改最後一層的一個矩陣，形狀是 $3072\times 8192$，占全部權重不到 1\%。沒有跑訓練，也沒有反覆試誤，而是解一次聯立方程式。
+
+第 $j$ 個位置的內部訊號記作 $a_j$，希望多推的方向記作 $r_j$，份量記作 $w_j$。「半個字」的位置，$r_j$ 指向正確的後半段。其他位置 $r_j=0$，意思是不要動。改動 $D$ 要讓下面的代價最小：
+\begin{equation}
+J(D)=\sum_j w_j\,\lVert D a_j-r_j\rVert^2+\lambda\lVert D\rVert^2 .
+\label{eq:cost}
+\end{equation}
+第二項讓改動越小越好。這次的 $\lambda$ 是左邊矩陣對角線平均值的 0.003 倍，推力 $r_j$ 放大 10 倍，每個位置的份量 $w_j$ 都是 1。最小值出現在這組方程式的解：
+\begin{equation}
+D\Bigl(\sum_j w_j\,a_j a_j^{\top}+\lambda I\Bigr)=\sum_j w_j\,r_j a_j^{\top}.
+\label{eq:normal}
+\end{equation}
+
+這和 Yao（2026）的式 (3)、(4) 是同一種解法。差別是這裡只把「半個字」當成要推的目標，其他字一律當成要保持不動的。
+
+改動放在最後一層還有一個好處。這一步之後只剩正規化和計分，正規化是把所有分數乘上同一個正數 $c$（它固定的權重已併入每個候選字的向量 $u_s$），所以改動前後的比較是精確的加法：
+\begin{equation}
+\text{選到}\ t \iff \text{對每個}\ s\neq t:\; u_s\!\cdot\! x+u_s\!\cdot\! Da< u_t\!\cdot\! x+u_t\!\cdot\! Da .
+\label{eq:choice}
+\end{equation}
+
+\section{Lean 4 證明了什麼，沒有證明什麼}
+Lean 4 是證明檢查程式。它不看我們怎麼說，只檢查每一步推論是否成立。\code{Lean證明} 資料夾有四個檔案，按「重新驗證.command」就能在自己的電腦從頭檢查，大約 20 到 40 秒。
+
+\begin{center}
+\begin{tabular}{@{}p{5.1cm}p{10.4cm}@{}}
+\toprule
+定理 & 白話\\
+\midrule
+\code{choice\_after\_edit} & 式 \eqref{eq:choice} 是精確的，沒有近似。\\
+\code{repairs}、\code{keeps} & 推力的差大過落後的差，字就會改對。小於原本領先的差，原本對的字就不會變。\\
+\code{matrix\_solves\_is\_best} & 式 \eqref{eq:normal} 的解，代價 $J$ 不會高於其他任何改動。先證矩陣的每一列（\code{solves\_is\_best}），再證整個矩陣。\\
+\code{matrix\_best\_is\_unique} & 這個解只有一個。\\
+\code{never\_changes\_a\_word} & 另一種做法：限制模型只能照原文往下抄。不論模型多差，拿掉另外插入的片段後，其餘和原文一個位元組都不差。插入的是不是只有標點，要另外檢查。\\
+\code{all\_before}、\code{all\_after} & 改前與改後各抄錯幾句，由 Lean 從每一句的實際輸出數出來。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean 沒有證明的是：改過的模型遇到新句子一定會對。這只能實測，所以才有下一節。程式用 64 位元浮點數解方程式，最大殘差是 $5.5\times10^{-14}$，這是數值計算的誤差，也不在證明範圍內。
+
+\section{怎麼測}
+\begin{enumerate}
+\item \textbf{先定設定，再看考題。}設定只用調整用的 920 句選。把句子分成五份，輪流留一份不參與計算，只看那一份的結果。選定後寫進「凍結.md」，之後不再改。
+\item \textbf{考題有兩份，都沒有用來計算或選設定。}第一份 72 句由 Claude 編寫。第二份 80 句請 Codex 和 Antigravity 各出 40 句，全部採用，沒有挑選。和調整用的句子有連續 5 個以上相同漢字的，都從調整用的一邊拿掉。
+\item \textbf{用系統實際的推論程式跑。}同一個執行檔、同一段指示、同樣固定的選字方式。改前與改後只差模型檔。
+\item \textbf{計分只看有沒有改字。}拿掉空白和標點後，和原文一字不差才算對。
+\end{enumerate}
+
+\textbf{對照組。}改善也可能只是把模型攪亂後碰巧發生（Kakad，2026），所以另外做兩種大小相同、方向錯誤的改動，在 920 句上用同樣的五折方式比較：
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+改動 & 抄錯的句數（原本 55 句） & 修好 & 弄壞\\
+\midrule
+正式版，推向正確的後半段 & 38 & 21 & 4\\
+打亂方向，推向另一個後半段 & 55 & 3 & 3\\
+同樣大小的隨機矩陣 & 175 & 9 & 129\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+這張表是用模型內部數值推算的，不是逐句實際生成，只用來比較三種改動。
+
+另外做一份「只換存法、數值不改」的模型，實際生成原本抄錯的 20 句（兩份考題 19 句，系統句 1 句）。20 句的輸出和原模型一字不差，仍然全錯，所以改善來自改動本身，不是存檔格式。
+
+\section{限制}
+\begin{itemize}
+\item 考題全部是合成短句，不是真實護理紀錄。152 句的數量不大，改善的幅度只能當初步結果。
+\item 只針對「抄寫時選錯後半段」這一種錯。其他錯法（例如漏字）即使剛好改善，也不是設計的目標。
+\item 只對這個模型檔、這個壓縮格式和這段指示有效。換一個模型或改了指示，要重新計算和重新測。
+\item 改過的模型沒有測過抄寫以外的能力。改權重只能改變模型怎麼寫，補不了它原本不會的事（Hennara 等人，2026）。
+\item \textbf{現行系統沒有換成改過的模型。}系統原本就會逐字比對，抄錯一個字就攔下並轉人工，所以這些錯不會進到交班稿。要換模型，必須重編推論程式並重跑整套驗收。
+\end{itemize}
+
+\section{自己重跑}
+\begin{itemize}
+\item 證明：在 \code{Lean證明} 按兩下「重新驗證.command」。想確認它不是隨便都通過，按「竄改測試.command」：它會在暫存複本裡偷改一個句數、偷改一句模型輸出、跳過一個證明，三種都會被 Lean 抓到。
+\item 實測：\code{重做程式} 依檔名順序執行。原本的模型檔不會被更動，改過的模型另存一份複本。
+\end{itemize}
+
+\section*{參考文獻}
+{\raggedright\small
+\hangindent=1.8em\hangafter=1\noindent Hennara, K., Hreden, M., Chrouf, S., \& AlModhayan, S. (2026). \textit{Edits without abilities: Weight-space programming on a small vision-language model} (arXiv:2611.39858v1). arXiv. \url{https://doi.org/10.48550/arXiv.2611.39858}\par
+\hangindent=1.8em\hangafter=1\noindent Jang, E., Lee, K., Chung, J.-W., Park, K., \& Shin, S. (2025). Improbable bigrams expose vulnerabilities of incomplete tokens in byte-level tokenizers. In C. Christodoulopoulos, T. Chakraborty, C. Rose, \& V. Peng (Eds.), \textit{Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing} (pp. 18209–18216). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/2025.emnlp-main.919}\par
+\hangindent=1.8em\hangafter=1\noindent Kakad, A. (2026). \textit{The greedy-perturbation illusion and zero-gradient control-flow compilation in weight space}. alphaXiv. \url{https://doi.org/10.83249/kwn0-9b42}\par
+\hangindent=1.8em\hangafter=1\noindent Takehi, R., Teoh, J., Zhang, A., \& Khattab, O. (2026, November 2). \textit{Sparks of weight-space programming: LLMs can natively read \& write neural network weights}. Rikiya Takehi. \url{https://rikiyat.github.io/blog/weight-space-programming/}\par
+\hangindent=1.8em\hangafter=1\noindent Yao, L. (2026). \textit{Do we really need an LLM for weight-space programming? A unified forward-only optimization framework and its capability boundaries} (arXiv:2611.34612v4). arXiv. \url{https://doi.org/10.48550/arXiv.2611.34612}\par
+}
+\end{document}

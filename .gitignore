@@ -1,0 +1,17 @@
+# 個人進度、模型和音檔留在自己的電腦
+本機資料/
+runtime/models/
+runtime/training-audio/
+*.sqlite*
+*.gguf
+*.safetensors
+*.wav
+.env
+.env.*
+
+# 編譯產物和系統暫存
+target/
+node_modules/
+__pycache__/
+*.log
+.DS_Store

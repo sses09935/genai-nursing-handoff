@@ -1,0 +1,63 @@
+{
+  "approver": "交班護理師",
+  "claims": [
+    {
+      "at": "14:02",
+      "id": "U1",
+      "role": "護理師",
+      "text": "先生翻身時切口痛 4 分，下午未訴噁心。"
+    },
+    {
+      "at": "14:11",
+      "id": "U2",
+      "role": "病人",
+      "text": "請把說明寫大一點。"
+    },
+    {
+      "at": "14:31",
+      "id": "U3",
+      "role": "護理師",
+      "text": "接班後請再看敷料。"
+    }
+  ],
+  "codes": [],
+  "elapsed_ms": 15780,
+  "error": "",
+  "excluded": [],
+  "grade": {
+    "approval_ok": true,
+    "forbidden": [],
+    "handoff_ok": true,
+    "hits": 4,
+    "missed": [],
+    "model_ok": true,
+    "pass": true,
+    "routing_ok": true,
+    "source_ok": true,
+    "total": 4
+  },
+  "id": "FA",
+  "input_quality": {
+    "matched": 3,
+    "missing": 0,
+    "role_errors": 0,
+    "text_errors": 0,
+    "turns": 3
+  },
+  "input_tokens": 121,
+  "model_called": true,
+  "model_completed": true,
+  "output_tokens": 19,
+  "owner": "交班護理師",
+  "policy": "對話核對 1.2",
+  "projection": "先生翻身時切口痛 4 分，下午未訴噁心。",
+  "prompt": "<|system|>逐字引用校對。原句已有標點時，請逐字原樣輸出。只允許補標點或空白。保留口語、第一人稱、助詞、否定詞、每個數字及原書寫方式。不改寫、不做數字轉換。保留原來的繁體字，禁止繁簡轉換。只輸出原來這一行，不加引號或評語。<|end|><|user|>先生翻身時切口痛 4 分，下午未訴噁心。<|end|><|assistant|>",
+  "raw": "先生翻身時切口痛 4 分，下午未訴噁心。",
+  "reasons": [],
+  "registered": false,
+  "route": "覆核",
+  "run_id": "78495190bf547e955617c0646cea6799",
+  "started": "2026-12-24T03:23:28.696Z",
+  "summary": "14:02 護理師　先生翻身時切口痛 4 分，下午未訴噁心。〔U1〕\n14:11 病人　請把說明寫大一點。〔U2〕\n14:31 護理師　接班後請再看敷料。〔U3〕",
+  "trial": 2
+}

@@ -1,0 +1,110 @@
+{
+  "id": "HandoffISBARv1",
+  "name": "GenAI護理交接班系統｜合成來源 ISBAR（本機範本）",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9b022bc7-8419-5831-9a75-315f687e93e5",
+      "name": "接收交班快照",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "handoff-isbar-v1",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "83b2f701-f204-5d74-9afc-ebbbc6e714e8"
+    },
+    {
+      "id": "425c2677-7430-5cc3-a842-f2a8c94c3518",
+      "name": "檢查案例與來源",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        255,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// Only the fixed synthetic ward scenarios are supported. Keep all processing local.\nconst b = $input.first().json.body;\nconst invalid = (message) => [{json:{valid:false, error:message}}];\nconst boundedText = (s, max = 6000) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;\nconst clock = s => typeof s === 'string' && /^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(s);\nif (!b || b.schemaVersion !== 1 || typeof b.caseId !== 'string' || !/^(?:DEMO-0[1-3]|EVAL-(?:0[1-9]|10))$/.test(b.caseId) ||\n    !clock(b.cutoff) || b.shift !== '白班 → 小夜班' || !Array.isArray(b.sources) ||\n    b.sources.length < 7 || b.sources.length > 12) return invalid('合成案例、班別、截點或資料筆數不符。');\nconst id = b.caseId;\nconst sources = {};\nfor (const s of b.sources) {\n  if (!s || s.caseId !== id || typeof s.id !== 'string' || !s.id.startsWith(id+'-') ||\n      !clock(s.time) || s.time > b.cutoff || !boundedText(s.version,30) || !/^v\\d+\\.\\d+$/.test(s.version) ||\n      !boundedText(s.title,120) || !boundedText(s.text)) return invalid('來源代碼、版本、時間或內容不符。');\n  const part=s.id.slice(id.length+1);\n  if (!/^(?:P[1-3]|V1|S[1-6])$/.test(part) || sources[part]) return invalid('來源種類不符或編號重複。');\n  if(s.fields!==undefined) {\n    if(!Array.isArray(s.fields)||s.fields.length>15||s.fields.some(f=>!f || !boundedText(f.label,50)||!boundedText(f.text,1200)||!s.text.includes(f.text))||\n       new Set(s.fields.map(f=>f.label)).size!==s.fields.length) return invalid('結構化欄位與原始紀錄不一致。');\n  }\n  sources[part]=s;\n}\nfor(const part of ['P1','P2','P3','V1','S1','S2','S3']) if (!sources[part]) return invalid('必需的原始紀錄不齊。');\nconst conflict=id==='DEMO-02';\nif (conflict && (!sources.S4 || !sources.S5)) return invalid('排程差異尚未有完整查證紀錄。');\nconst vitals = sources.V1.vitals;\nconst requiredVitals = ['體溫','心率','呼吸','血壓','SpO₂','氧氣支持'];\nif (!Array.isArray(vitals) || vitals.length > 15 ||\n    !vitals.every(v => v && boundedText(v.label,50) && boundedText(v.value,60) && sources.V1.text.includes(v.value)) ||\n    !requiredVitals.every(label => vitals.some(v => v.label === label))) return invalid('生命徵象量測缺少來源佐證。');\nconst required={P1:['住院原因','既往病史'],P2:['本班病況','意識與活動'],P3:['病人識別','住院資料','管路／裝置','皮膚／傷口']};\nfor(const [part,labels] of Object.entries(required)) if(!labels.every(label=>sources[part].fields?.some(f=>f.label===label))) return invalid('缺少交班草稿必備欄位。');\nif (!sources.P3.fields.find(f=>f.label==='病人識別').text.includes(id)) return invalid('識別資料與本例不符。');\nreturn [{json:{valid:true,caseId:id,cutoff:b.cutoff,sources,conflict}}];\n"
+      }
+    },
+    {
+      "id": "ec27f80e-5ca8-5ee6-9bfb-9896975032d0",
+      "name": "整理 ISBAR 五欄",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        510,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// Extract the five ISBAR sections from the approved input snapshot. No external model call.\nconst checked=$input.first().json;\nif (!checked.valid) return [{json:{status:422,body:{schemaVersion:1,error:checked.error}}}];\nconst {caseId,cutoff,sources:s,conflict}=checked;\nconst cite=r=>'［'+r.id+'・'+r.version+'］';\nconst line=(r,text)=>r.time+' '+text+cite(r);\nconst facts=(r,labels)=>line(r,labels.map(label=>r.fields.find(f=>f.label===label).text).join(' '));\nconst medication=conflict?s.S1:s.S2;\nconst followup=conflict?s.S4:s.S3;\nconst results=conflict?s.S4:s.S1;\nconst next=[line(followup,followup.text)];\nif(conflict) next.unshift(line(s.S5,s.S5.text),line(s.S2,s.S2.text),line(s.S3,s.S3.text));\nconst supplement=conflict?s.S6:s.S4;\nif(supplement) next.push(line(supplement,supplement.text));\nconst observations=['意識與活動'];\nif(s.P2.fields.some(f=>f.label==='溝通方式')) observations.push('溝通方式');\nconst sections={\n I:facts(s.P3,['病人識別','住院資料']),\n S:[facts(s.P1,['住院原因']),facts(s.P2,['本班病況']),line(results,results.text)].join('\\n'),\n B:[facts(s.P1,['既往病史']),line(medication,medication.text)].join('\\n'),\n A:[line(s.V1,s.V1.text),facts(s.P2,observations),facts(s.P3,['管路／裝置','皮膚／傷口'])].join('\\n'),\n R:next.join('\\n')\n};\nreturn [{json:{status:200,body:{schemaVersion:1,caseId,cutoff,sections,method:'template',executionId:String($execution.id)}}}];\n"
+      }
+    },
+    {
+      "id": "ae4f4b4e-13c5-54f1-8983-dba8943533c5",
+      "name": "回傳草稿與執行編號",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        765,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.status }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "接收交班快照": {
+      "main": [
+        [
+          {
+            "node": "檢查案例與來源",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "檢查案例與來源": {
+      "main": [
+        [
+          {
+            "node": "整理 ISBAR 五欄",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "整理 ISBAR 五欄": {
+      "main": [
+        [
+          {
+            "node": "回傳草稿與執行編號",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 55,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "versionId": "d76e2176-d08e-5baa-9d6b-ab1a26c43af0"
+}

@@ -1,0 +1,34 @@
+{
+  "release": "4.3.0",
+  "binary": "ae23f2d12bcaae41fdabb8a7ab4e98c33475fa92ce63101f4832ceea93fd3d93",
+  "only_synthetic": true,
+  "rules": {
+    "total": 25,
+    "passed": 25,
+    "previous_passed": 15
+  },
+  "stale_revision_blocked": true,
+  "practice_questions": 6,
+  "offline_drill": {
+    "steps": 8,
+    "advance_with_duplicate_rejected": true,
+    "self_sign_rejected": true
+  },
+  "roi_examples_percent": [
+    -50,
+    0,
+    100
+  ],
+  "post_edit": {
+    "mode": "model",
+    "changed_97_to_92_blocked": true,
+    "original_published": true,
+    "reason": "A 欄的生命徵象、時間、單位或氧氣支持與 ［EVAL-01-V1・v1.0］ 不符。請對照該筆原文及引用，改寫說明無法解除。"
+  },
+  "model_DEMO01": {
+    "blocked": true,
+    "raw": "午間仍咳嗽，有少量白痠，病人表示休息時沒有喘。胸部 X 光已完成，報告尚未回傳。",
+    "status": "fallback",
+    "prompt": "PHI-QUOTE-1.3"
+  }
+}

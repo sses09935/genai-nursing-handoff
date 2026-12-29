@@ -1,0 +1,232 @@
+{
+  "runner_sha256": "786c555d4d488347a8242276e1351f6f51527cfa166fbf1f3918f5e1a728e561",
+  "workstation": {
+    "enhance.js": "2cc356b4225274e87e6ac172c20f785dc20ec976a963c468511f173da73aad9b",
+    "handoff_web.js": "246e61d30d548cd0a726d61ebbab2ee54a9b1b3a559b1fe2f98705dd4ec53d03",
+    "handoff_web_bg.wasm": "0960c3807db239b665b678b654d5e7a324d93ebe1973076bda62f7c5e4e26586",
+    "runtime/darwin-arm64/handoff-station": "0d6a87839f543e21f91c1e054d33d32b0b09c58fd2dd3662dfec541abe58d59b",
+    "station.css": "5e38263bd49c8b5ac72ede7311933c0b15c861aa6e11848db41411cdec071529"
+  },
+  "runs": [
+    {
+      "mode": "intake",
+      "port": 19849,
+      "version": "4.3.0",
+      "startedEpochMs": 1798555718005,
+      "finishedEpochMs": 1798555745386,
+      "passed": true,
+      "issues": 0,
+      "sessions": [
+        {
+          "denied": 0,
+          "engine": "chrome",
+          "localBlobImages": 0,
+          "modelRequests": [],
+          "pageErrors": [],
+          "requestFailures": [],
+          "requested": 307,
+          "version": "159.0.8154.113"
+        },
+        {
+          "denied": 0,
+          "engine": "chrome",
+          "localBlobImages": 0,
+          "modelRequests": [],
+          "pageErrors": [],
+          "requestFailures": [],
+          "requested": 307,
+          "version": "159.0.8154.113"
+        }
+      ],
+      "cases": [
+        {
+          "profile": "air11-P",
+          "width": 820,
+          "height": 1180,
+          "case": null,
+          "steps": 17,
+          "transitions": 0
+        },
+        {
+          "profile": "closed-svh-P",
+          "width": 382,
+          "height": 580,
+          "case": null,
+          "steps": 17,
+          "transitions": 0
+        }
+      ],
+      "verify": {
+        "allergyCitationChecks": 0,
+        "checks": 2,
+        "peerFieldVisibilityChecks": 0,
+        "replayVersionChecks": 0,
+        "requests": 614,
+        "sameUrlReloadControls": 0,
+        "screenshots": 0,
+        "steps": 34,
+        "transitions": 0,
+        "verified": true
+      },
+      "evidence": {
+        "measurements.jsonl": "e05f677c0b956feb6d396ad27506469f199aad1cacdf66a673b75e5efd7114cc",
+        "results.json": "3b3a209108388964064ab8223484ad82f8758a9404457cecee7d271a125f16bd",
+        "steps.jsonl": "411c5e13c9eac7f1134a860faaa2dba001c2d686f0b9876c014e631b8633bc4b",
+        "summary.json": "efe50e38fd2ede45e5ca2a7020e3dd5d07d676e7812051336df1c7f7fb3e1253"
+      }
+    },
+    {
+      "mode": "handoff",
+      "port": 19850,
+      "version": "4.3.0",
+      "startedEpochMs": 1798555718008,
+      "finishedEpochMs": 1798555755148,
+      "passed": true,
+      "issues": 0,
+      "sessions": [
+        {
+          "denied": 0,
+          "engine": "chrome",
+          "localBlobImages": 0,
+          "modelRequests": [],
+          "pageErrors": [],
+          "requestFailures": [],
+          "requested": 159,
+          "version": "159.0.8154.113"
+        },
+        {
+          "denied": 0,
+          "engine": "chrome",
+          "localBlobImages": 0,
+          "modelRequests": [],
+          "pageErrors": [],
+          "requestFailures": [],
+          "requested": 159,
+          "version": "159.0.8154.113"
+        },
+        {
+          "denied": 0,
+          "engine": "chrome",
+          "localBlobImages": 0,
+          "modelRequests": [],
+          "pageErrors": [],
+          "requestFailures": [],
+          "requested": 159,
+          "version": "159.0.8154.113"
+        }
+      ],
+      "cases": [
+        {
+          "profile": "17e-P",
+          "width": 390,
+          "height": 844,
+          "case": "EVAL-01",
+          "steps": 14,
+          "transitions": 2
+        },
+        {
+          "profile": "air11-L",
+          "width": 1180,
+          "height": 820,
+          "case": "EVAL-08",
+          "steps": 14,
+          "transitions": 2
+        },
+        {
+          "profile": "closed-svh-P",
+          "width": 382,
+          "height": 580,
+          "case": "EVAL-04",
+          "steps": 14,
+          "transitions": 22
+        }
+      ],
+      "verify": {
+        "allergyCitationChecks": 9,
+        "checks": 3,
+        "peerFieldVisibilityChecks": 0,
+        "replayVersionChecks": 18,
+        "requests": 477,
+        "sameUrlReloadControls": 3,
+        "screenshots": 0,
+        "steps": 42,
+        "transitions": 26,
+        "verified": true
+      },
+      "evidence": {
+        "measurements.jsonl": "20572e78a86e202088f6649d1bc52c173af724f3bf38d2743e699139374c027c",
+        "results.json": "67916636a56b42b9b0df5b6bd15ece44ec7471688c19a217529485f6b36eb255",
+        "steps.jsonl": "61be5f3f24fb030b46b13a96811bac83bff1afcaf6f5ba01e1c74f6be9026eb8",
+        "summary.json": "689e420f316043363707a22612ed9fc780264b7cce96394d39501b25d892b69d"
+      }
+    },
+    {
+      "mode": "peer",
+      "port": 19851,
+      "version": "4.3.0",
+      "startedEpochMs": 1798555718021,
+      "finishedEpochMs": 1798555749579,
+      "passed": true,
+      "issues": 0,
+      "sessions": [
+        {
+          "denied": 0,
+          "engine": "chrome",
+          "localBlobImages": 0,
+          "modelRequests": [],
+          "pageErrors": [],
+          "requestFailures": [],
+          "requested": 170,
+          "version": "159.0.8154.113"
+        },
+        {
+          "denied": 0,
+          "engine": "chrome",
+          "localBlobImages": 0,
+          "modelRequests": [],
+          "pageErrors": [],
+          "requestFailures": [],
+          "requested": 170,
+          "version": "159.0.8154.113"
+        }
+      ],
+      "cases": [
+        {
+          "profile": "air11-P",
+          "width": 820,
+          "height": 1180,
+          "case": null,
+          "steps": 18,
+          "transitions": 0
+        },
+        {
+          "profile": "closed-svh-P",
+          "width": 382,
+          "height": 580,
+          "case": null,
+          "steps": 18,
+          "transitions": 0
+        }
+      ],
+      "verify": {
+        "allergyCitationChecks": 0,
+        "checks": 2,
+        "peerFieldVisibilityChecks": 10,
+        "replayVersionChecks": 0,
+        "requests": 340,
+        "sameUrlReloadControls": 0,
+        "screenshots": 0,
+        "steps": 36,
+        "transitions": 0,
+        "verified": true
+      },
+      "evidence": {
+        "measurements.jsonl": "99baf9f664b3a085e7cac7afd2fc203b580d49f04b1c7a718b263dfd267bfdb5",
+        "results.json": "3b0bfec1e040fafaf5af526c0ed7b66e6794147665d261f595094b3511c8237a",
+        "steps.jsonl": "213c98200d75802d1300308f9cd2224ef337c2438e81cfbd8f748ee3764bf2e7",
+        "summary.json": "fe0fde6e83ffaf67929f7b0055aa4b2445711ad410f2c59db786f09df7acf1b6"
+      }
+    }
+  ],
+  "revision": "2026-12-29 傍晚重做管理後台"
+}

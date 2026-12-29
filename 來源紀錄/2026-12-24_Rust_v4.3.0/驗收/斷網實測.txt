@@ -1,0 +1,3 @@
+斷網 {"manual": {"status": 200, "phase": "review", "manual": true, "draft": 0, "sec": 0.0, "err": null}, "generate": {"status": 200, "phase": "review", "manual": false, "draft": 626, "sec": 0.0, "err": null}, "model": {"status": 200, "phase": "review", "manual": false, "draft": 612, "sec": 16.0, "err": null}}
+斷網且沒有模型檔 {"manual": {"status": 200, "phase": "review", "manual": true, "draft": 0, "sec": 0.0, "err": null}, "generate": {"status": 200, "phase": "review", "manual": false, "draft": 626, "sec": 0.0, "err": null}, "model": {"status": 200, "phase": "review", "manual": true, "draft": 0, "sec": 0.0, "err": null}}
+對外連線應失敗： 7 curl: (7) Failed to connect to www.apple.com port 443 after 25 ms: Could not connect to se
