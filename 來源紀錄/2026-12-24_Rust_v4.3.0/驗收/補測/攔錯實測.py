@@ -1,4 +1,4 @@
-"""攔錯實測：把十二床範本稿（第3床示範逾時，沒有範本稿）的每一句各改錯一處，送交件版的「發布前檢查」，數擋下、列出待回查、沒有反應各幾次。只連本機教學站。"""
+"""攔錯實測：把十二床範本稿（第3床示範逾時，沒有範本稿）的每一句各改錯一處，送分享版的「發布前檢查」，數擋下、列出待回查、沒有反應各幾次。只連本機教學站。"""
 import os,sys,json,re,collections; os.environ.setdefault('PORT','18980'); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from probe import *
 BEDS=['DEMO-01','DEMO-02']+[f'EVAL-{i:02d}' for i in range(1,11)]

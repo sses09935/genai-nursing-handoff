@@ -1,4 +1,4 @@
-"""去掉標點的測試：系統實際會送進模型的 23 句，拿掉 ，。；、 後交給交件版的推論程式，看模型補回多少、有沒有改字、交件版的規則收不收。"""
+"""去掉標點的測試：系統實際會送進模型的 23 句，拿掉 ，。；、 後交給分享版的推論程式，看模型補回多少、有沒有改字、分享版的規則收不收。"""
 import sys,json,os,re,importlib.util
 D=os.path.dirname(os.path.abspath(__file__))+'/'; S=D+'../../../../模型權重實驗/重做程式/'
 os.environ['WBIN']=D+'../../../../runtime/darwin-arm64/handoff-inference'

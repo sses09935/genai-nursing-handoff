@@ -1,4 +1,4 @@
-"""十床漏項比對。用法：ten.py C 或 ten.py B。用交件版教學站起草十床，存下首次原稿，再用程式比對每床九項必要事實。"""
+"""十床漏項比對。用法：ten.py C 或 ten.py B。用分享版教學站起草十床，存下首次原稿，再用程式比對每床九項必要事實。"""
 import os,sys,json,re,time; os.environ.setdefault('PORT','18980'); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from probe import *
 import probe
