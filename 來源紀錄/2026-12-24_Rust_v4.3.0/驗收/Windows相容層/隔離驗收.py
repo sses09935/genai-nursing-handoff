@@ -29,7 +29,7 @@ if not __debug__:
 if len(sys.argv) != 2 or sys.platform != "darwin":
     raise SystemExit("Use python3 -I -B <script.py> <v4.3.0 ZIP> on macOS with CrossOver.")
 archive=Path(sys.argv[1])
-archive_hash="13279068a21ddf6023ecba5626bd09b0ba3fd6f532c3f54a16eff962fd2f7ecc"
+archive_hash="79ecd1929c60fc8fe24f740292e53873e91a771a24aa5a3a3c22fb917e264a95"
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 assert archive.is_file() and not archive.is_symlink()

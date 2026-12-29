@@ -5,7 +5,7 @@ use crate::{isbar, workflow::Workflow, CaseState, ReviewKey};
 
 pub(crate) struct About<'a> {
     pub checks: &'a [Check],
-    pub tables: &'a [(&'static str, i64)],
+    pub tables: &'a [(&'static str, Option<i64>)],
     pub started_ms: i64,
     pub port: u16,
     pub busy: usize,
@@ -23,7 +23,10 @@ pub(crate) fn status_page(user: Role, a: &About<'_>, sver: usize) -> String {
         .collect();
     let bad = a.checks.iter().filter(|c| matches!(c.state, State::Down | State::Warn)).count();
     let sum = if bad == 0 { chip("ok", "全部正常") } else { chip("warn", &format!("{bad} 項要留意")) };
-    let counts: Vec<_> = a.tables.iter().map(|(name, n)| vec![(*name).to_owned(), n.to_string()]).collect();
+    let counts: Vec<_> = a.tables.iter().map(|(name, n)| {
+        let text = n.map_or_else(|| "暫時讀不到".to_owned(), |count| count.to_string());
+        vec![(*name).to_owned(), text]
+    }).collect();
     let info = [
         ("程式版本", format!("{}，{} 修訂", env!("CARGO_PKG_VERSION"), crate::REVISION)),
         ("啟動時間", when_ms(a.started_ms)),

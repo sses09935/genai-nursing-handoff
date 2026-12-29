@@ -168,7 +168,7 @@ pub fn page(role: Role, bed: CaseId, sver: usize) -> Result<String, AppError> {
     let note = short_note(bed, &item)?;
     w!(
         html,
-        r#"</nav><section class="v4-panel ward-study"><div class="eyebrow">{}　／　資料截至 {}　／　教學短稿 TW-1.0</div><h2>{}　{}</h2><p class="v4-muted">以同床初始資料示範口語短稿，與工作站進度分開。照抄這裡的寫法不能發布，發布稿要保留來源原句，寫法可參考 C 固定範本。點選來源碼可回查當時的紀錄。</p>{}<div data-snapshot="ward" data-source-ctx="{} · 教學原件"><div hidden>{}</div>{}{} </div><a class="v4-link" href="/case/{}">開啟這床的演練 →</a></section></div>"#,
+        r#"</nav><section class="v4-panel ward-study"><div class="eyebrow">{}　／　資料截至 {}　／　教學短稿 TW-1.0</div><h2>{}　{}</h2><p class="v4-muted">以同床初始資料示範口語短稿，與工作站進度分開。照抄這裡的寫法不能發布，請保留本床的來源原句。點選來源碼可回查當時的紀錄。</p>{}<div data-snapshot="ward" data-source-ctx="{} · 教學原件"><div hidden>{}</div>{}{} </div><a class="v4-link" href="/case/{}">開啟這床的演練 →</a></section></div>"#,
         bed.as_str(),
         e(&item.cutoff),
         e(&fx.bed),

@@ -17,13 +17,14 @@ pub mod messages;
 pub mod system;
 
 /// 每一頁外框都會用到、但頁面函式拿不到的資料。伺服器在產生畫面前先放好。
+/// None 表示這次讀不到，和已確認沒有資料或件數為零分開。
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Ambient {
-    pub notices: Vec<Notice>,
+    pub notices: Option<Vec<Notice>>,
     pub todo: usize,
     pub urgent: bool,
-    pub tickets: usize,
-    pub incidents: (usize, usize),
+    pub tickets: Option<usize>,
+    pub incidents: Option<(usize, usize)>,
     pub paused: usize,
     pub unhealthy: usize,
     /// 登入頁不列教學帳密。
@@ -31,15 +32,19 @@ pub(crate) struct Ambient {
     /// 前台暫停使用，還沒登入的人在登入頁就要看到。
     pub front_closed: bool,
     /// 複查判定發布的稿有錯、還沒撤回的床。
-    pub wrong: Vec<CaseId>,
+    pub wrong: Option<Vec<CaseId>>,
     /// B 本機模型開放給哪些床。
     pub config: crate::office::config::Config,
 }
-thread_local!(static AMBIENT: RefCell<Ambient> = RefCell::default());
+// 直接產生教學頁面時沒有工作站，沿用空清單。實際請求每次都會由 prepare 取代。
+thread_local!(static AMBIENT: RefCell<Ambient> = RefCell::new(Ambient {
+    notices: Some(Vec::new()), wrong: Some(Vec::new()), tickets: Some(0), incidents: Some((0, 0)),
+    ..Default::default()
+}));
 pub(crate) fn prepare(ambient: Ambient) {
     AMBIENT.with(|slot| *slot.borrow_mut() = ambient);
 }
-fn ambient<T>(read: impl FnOnce(&Ambient) -> T) -> T {
+pub(crate) fn ambient<T>(read: impl FnOnce(&Ambient) -> T) -> T {
     AMBIENT.with(|slot| read(&slot.borrow()))
 }
 
@@ -47,7 +52,10 @@ pub(super) fn model_open(id: CaseId) -> bool {
     ambient(|a| a.config.model_open(id))
 }
 pub(super) fn is_flagged(id: CaseId) -> bool {
-    ambient(|a| a.wrong.contains(&id))
+    ambient(|a| a.wrong.as_ref().is_some_and(|beds| beds.contains(&id)))
+}
+pub(super) fn reviews_unread() -> bool {
+    ambient(|a| a.wrong.is_none())
 }
 /// 複查判定這一版有錯、還沒撤回時，床位頁先提醒。口頭通知可能漏掉，畫面上也要看得到。
 pub(super) fn flagged(id: CaseId, user: Role) -> String {
@@ -60,6 +68,25 @@ pub(super) fn flagged(id: CaseId, user: Role) -> String {
         _ => "先不要依這一版承接或執行，請聯絡交班護理師和當班主管。",
     };
     format!(r#"<p class="nd-notice nd-alert nd-hold" data-wrong-version><strong>教學管理者複查發現這一版交班稿有錯</strong>　{what}</p>"#)
+}
+/// 提醒讀不到時，登入後的每一頁最上方都要說。
+fn unread() -> String {
+    ambient(|a| {
+        let mut missing = Vec::new();
+        if a.wrong.is_none() { missing.push("錯稿提醒"); }
+        if a.notices.is_none() { missing.push("公告"); }
+        if a.tickets.is_none() { missing.push("問題回報筆數"); }
+        if a.incidents.is_none() { missing.push("事故登錄件數"); }
+        if missing.is_empty() { return String::new(); }
+        let action = if a.wrong.is_none() {
+            "發布、承接或執行前，請先向當班主管確認這一版交班稿。"
+        } else if a.notices.is_none() {
+            "請向當班主管確認最新公告。"
+        } else {
+            "請稍後重新整理。"
+        };
+        format!(r#"<p class="nd-notice nd-alert nd-hold" role="alert" data-unread><strong>{}暫時讀不到</strong>，{action}</p>"#, missing.join("、"))
+    })
 }
 pub(super) fn front_closed() -> bool {
     ambient(|a| a.front_closed)
@@ -147,8 +174,11 @@ fn nav(user: Role, active: &str) -> String {
     let count = |id: &str| {
         let (n, level, what) = ambient(|a| match id {
             "triage" => (a.todo, if a.urgent { "down" } else { "warn" }, "件要處理"),
-            "tickets" => (a.tickets, "warn", "筆還沒結案"),
-            "incidents" => (a.incidents.0, if a.incidents.1 > 0 { "down" } else { "warn" }, "件還沒結案"),
+            "tickets" => (a.tickets.unwrap_or(0), "warn", "筆還沒結案"),
+            "incidents" => {
+                let (open, urgent) = a.incidents.unwrap_or_default();
+                (open, if urgent > 0 { "down" } else { "warn" }, "件還沒結案")
+            }
             "governance" => (a.paused, "down", "個版本停用中"),
             "system" => (a.unhealthy, "warn", "項要留意"),
             _ => (0, "", ""),
@@ -206,7 +236,7 @@ pub(super) fn frame(user: Role, active: &str, title: &str, crumb: &str, sver: us
 <aside class="o-side"><a class="o-brand" href="/admin/dashboard" aria-label="GenAI護理交接班系統管理後台首頁">{mark}<span><b>GenAI護理交接班系統</b><small>管理後台</small></span></a>{menu}
 <div class="o-side-foot"><button type="button" data-help aria-haspopup="dialog">{help}操作指引</button><noscript><style>.o-side-foot [data-help],#close-guide{{display:none}}#guide:target{{display:block;position:static;margin:24px auto}}</style><a href="#guide">操作指引</a><br></noscript>只在這台電腦使用<br>版本 {ver}，{rev} 修訂</div></aside>
 <div class="o-main"><header class="o-top"><details class="o-menu"><summary>選單</summary>{menu}</details><p class="o-crumb">{path}</p><span class="o-env">教學版　合成資料</span>{find}<div class="o-who"><span id="account-name">{name}{label}</span><form method="POST" action="/admin/logout"><button type="submit" id="log-out">登出</button></form></div></header>
-<main id="main" tabindex="-1">{body}</main></div>{guide}<div id="save-note" role="status" aria-live="polite"></div></body></html>"##,
+<main id="main" tabindex="-1">{unread}{body}</main></div>{guide}<div id="save-note" role="status" aria-live="polite"></div></body></html>"##,
         title = e(title),
         case = ctx.0,
         epoch = e(ctx.1),
@@ -217,15 +247,17 @@ pub(super) fn frame(user: Role, active: &str, title: &str, crumb: &str, sver: us
         ver = env!("CARGO_PKG_VERSION"),
         rev = crate::REVISION,
         guide = super::guide_dialog(Portal::Back),
+        unread = unread(),
     )
 }
 
 /// 前台每一頁上方的公告。
 pub(super) fn banner() -> String {
     let now = ISO8601::now_ms();
-    ambient(|a| {
+    let notices: String = ambient(|a| {
         a.notices
             .iter()
+            .flatten()
             .filter(|n| n.live(now))
             .map(|n| {
                 let until = if n.until.is_empty() { String::new() } else { format!("<small>顯示到 {}</small>", when(&n.until)) };
@@ -238,7 +270,8 @@ pub(super) fn banner() -> String {
                 )
             })
             .collect()
-    })
+    });
+    format!("{}{notices}", unread())
 }
 
 // ——— 共用元件 ———

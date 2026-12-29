@@ -427,30 +427,32 @@ fn report_engine(id: CaseId, run: &crate::clinical::Round, manual: bool, text: &
 }
 
 impl ServerEngine {
-    /// 外框要用的公告和提醒數字。每次產生畫面前更新，讀不到時就不顯示數字，畫面照常。
+    /// 外框要用的公告、錯稿提醒和選單數字。每次產生畫面前更新。
+    /// 讀取失敗時畫面照常開，但要標明讀不到，管理者的設定也要保留。
     pub(super) fn prepare_frame(&self) {
         let (cases, cfg, unhealthy) = {
             let s = self.lock();
             (s.cases.clone(), s.config.clone(), s.unhealthy)
         };
-        let read = || -> Result<view::Ambient, AppError> {
-            let db = database::open(&self.data_dir)?;
-            let beds = render::triage::attention(&cases, cfg.accept_ms(), ISO8601::now_ms());
-            Ok(view::Ambient {
-                notices: notices::list(&db)?,
-                todo: beds.len(),
-                urgent: beds.iter().any(|t| t.level == "down"),
-                tickets: tickets::list(&db)?.iter().filter(|t| t.open()).count(),
-                incidents: incidents::counts(&db)?,
-                paused: ["model", "template"].iter().filter(|m| self.suspended(m)).count(),
-                unhealthy,
-                hide_demo: !cfg.on("show-demo"),
-                front_closed: !cfg.on("front-open"),
-                wrong: reviews::wrong_beds(&db, &cases)?,
-                config: cfg.clone(),
-            })
-        };
-        view::prepare(read().unwrap_or_default());
+        // 各項分開讀。查不到筆數時，仍要顯示可讀的公告和錯稿提醒。
+        let db = database::open(&self.data_dir).ok();
+        let db = db.as_ref();
+        let wrong = db.and_then(|db| reviews::wrong_beds(db, &cases).ok());
+        let beds = render::triage::attention(&cases, cfg.accept_ms(), ISO8601::now_ms(), wrong.as_deref());
+        let tickets = db.and_then(|db| tickets::list(db).ok());
+        view::prepare(view::Ambient {
+            notices: db.and_then(|db| notices::list(db).ok()),
+            wrong,
+            tickets: tickets.map(|items| items.iter().filter(|t| t.open()).count()),
+            incidents: db.and_then(|db| incidents::counts(db).ok()),
+            todo: beds.len(),
+            urgent: beds.iter().any(|t| t.level == "down"),
+            paused: ["model", "template"].iter().filter(|m| self.suspended(m)).count(),
+            unhealthy,
+            hide_demo: !cfg.on("show-demo"),
+            front_closed: !cfg.on("front-open"),
+            config: cfg,
+        });
     }
 
     /// 後台的新頁面，以及前台的回報頁。不是這裡的路徑就回 None，交給原本的路由。
@@ -630,10 +632,15 @@ impl ServerEngine {
                 }
                 let checks = self.checked(&cfg)?;
                 let db = database::open(&self.data_dir)?;
-                let mut todo = render::triage::attention(&cases, cfg.accept_ms(), now);
+                let mut todo = view::ambient(|a| render::triage::attention(&cases, cfg.accept_ms(), now, a.wrong.as_deref()));
                 let all = database::publications(&self.data_dir, None)?;
+                // 總覽另外讀明細，單項讀不到時要列出缺項，保留其他警示。
+                let mut missing = Vec::new();
                 for (mode, name) in [("model", "B 本機模型"), ("template", "C 固定範本")] {
-                    let left = reviews::waiting(&db, &all, mode)?;
+                    let Ok(left) = reviews::waiting(&db, &all, mode) else {
+                        missing.push(format!("{name}停版追查"));
+                        continue;
+                    };
                     if left > 0 {
                         todo.push(view::home::Todo {
                             level: "down",
@@ -645,7 +652,11 @@ impl ServerEngine {
                         });
                     }
                 }
-                for p in reviews::standing(&all, &reviews::findings(&db)?, &cases) {
+                let found = reviews::findings(&db).unwrap_or_else(|_| {
+                    missing.push("稿件複查".into());
+                    reviews::Findings::new()
+                });
+                for p in reviews::standing(&all, &found, &cases) {
                     todo.push(view::home::Todo {
                         level: "down",
                         rank: 1,
@@ -655,9 +666,27 @@ impl ServerEngine {
                         act: "查看這份稿",
                     });
                 }
-                todo.extend(view::home::beyond_beds(&checks, &tickets::list(&db)?, &view::home::locked(&db, &cfg, now)?));
+                let reports = tickets::list(&db).unwrap_or_else(|_| {
+                    missing.push("問題回報".into());
+                    Vec::new()
+                });
+                todo.extend(view::home::beyond_beds(&checks, &reports, &view::home::locked(&db, &cfg, now)?));
                 if user == Role::Admin {
-                    todo.extend(view::home::incidents(&incidents::list(&db)?, now));
+                    match incidents::list(&db) {
+                        Ok(items) => todo.extend(view::home::incidents(&items, now)),
+                        Err(e) if e.code == "STORE" => missing.push("事故登錄".into()),
+                        Err(e) => return Err(e),
+                    }
+                }
+                if !missing.is_empty() {
+                    todo.push(view::home::Todo {
+                        level: "down",
+                        rank: 0,
+                        title: format!("{}暫時讀不到", missing.join("、")),
+                        detail: "清單不完整，請重新整理，仍讀不到時請檢查系統狀態。".into(),
+                        href: "/admin/system".into(),
+                        act: "查看系統狀態",
+                    });
                 }
                 let mut due: Vec<_> = routine::all(&db)?.into_iter().filter(|(job, st)| st.late(job, now)).collect();
                 // 每天要更新的和幾個月做一次的分開列，免得每天的事被蓋過去。

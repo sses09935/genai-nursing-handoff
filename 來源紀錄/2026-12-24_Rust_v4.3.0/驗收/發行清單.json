@@ -1,8 +1,8 @@
 {
   "release": "4.3.0",
-  "checked": "2026-12-29T14:48:37.882539+00:00",
-  "archive_bytes": 17185711,
-  "sha256": "13279068a21ddf6023ecba5626bd09b0ba3fd6f532c3f54a16eff962fd2f7ecc",
+  "checked": "2026-12-29T18:05:07.809632+00:00",
+  "archive_bytes": 17194385,
+  "sha256": "79ecd1929c60fc8fe24f740292e53873e91a771a24aa5a3a3c22fb917e264a95",
   "files": 197,
   "source_count": 146,
   "local_links": 53,
@@ -186,8 +186,8 @@
     },
     {
       "path": "runtime/darwin-arm64/handoff-station",
-      "bytes": 6677440,
-      "sha256": "0d6a87839f543e21f91c1e054d33d32b0b09c58fd2dd3662dfec541abe58d59b"
+      "bytes": 6677360,
+      "sha256": "d5763d2314fc90abffc65ecb34723ba2669fc1151eb279756946b4794677c86f"
     },
     {
       "path": "runtime/darwin-arm64/handoff-transcribe",
@@ -201,8 +201,8 @@
     },
     {
       "path": "runtime/win-x64/handoff-station.exe",
-      "bytes": 7983104,
-      "sha256": "9363b0b32da8b0ea915c8cdfbeaec82665b6b615fe910e4e5ce5324ff7a8cdf3"
+      "bytes": 7967744,
+      "sha256": "fb58f0a4ad499475d86146db647f14e1eaa4e7fda7d2dd77aabdc246ff781a03"
     },
     {
       "path": "runtime/win-x64/handoff-transcribe.exe",
@@ -261,8 +261,8 @@
     },
     {
       "path": "src/engine.rs",
-      "bytes": 121138,
-      "sha256": "68e045cb1c3920691ce00b2758b42789a7b0d0c933527929b27307089883266f"
+      "bytes": 121382,
+      "sha256": "41b28602a9606b478d0e079f376c507c75573240b129fcae08d6ca4f8d2708ab"
     },
     {
       "path": "src/eval.rs",
@@ -376,13 +376,13 @@
     },
     {
       "path": "src/office/config.rs",
-      "bytes": 8335,
-      "sha256": "b3fe27bdf07413af8e250548dce0b6bcb1bfb9cbb92bc88096cf536d1004ad99"
+      "bytes": 8356,
+      "sha256": "a8392605e7b734b038995b01bae0da41fa50e649009f256d0ddab148651ba734"
     },
     {
       "path": "src/office/health.rs",
-      "bytes": 9967,
-      "sha256": "c5326862ae387f3b08f4307759e8130e61006ab4d9de81cdb957eb0a1a0e9294"
+      "bytes": 10083,
+      "sha256": "a353bba06b0c681405a8a7be9466baa44d380c68c0de54650d344b82e1faa252"
     },
     {
       "path": "src/office/incidents.rs",
@@ -401,8 +401,8 @@
     },
     {
       "path": "src/office/routes.rs",
-      "bytes": 55639,
-      "sha256": "37454521649b88946f13077c06c7d9d92672c9260014e93f1b9f06a2fa1f543b"
+      "bytes": 57215,
+      "sha256": "10f118f651755a541e76b9266a6187c2fd87b7eb268e38b5683a14d9b9e40d50"
     },
     {
       "path": "src/office/routine.rs",
@@ -426,8 +426,8 @@
     },
     {
       "path": "src/render.rs",
-      "bytes": 109994,
-      "sha256": "3e4a8d553fbca3fbd8d941f59607dc9083a56982cbae612a409c3dbd4f91fd52"
+      "bytes": 111386,
+      "sha256": "8cf0c17be24b2fe6cd26850fb35b9040e1703430b2ac6d3927f5e3d874d2cbe4"
     },
     {
       "path": "src/render/admin.rs",
@@ -491,13 +491,13 @@
     },
     {
       "path": "src/render/library.rs",
-      "bytes": 10270,
-      "sha256": "a987d431c243046d721a784f94c83adb5db45eacabbf57d0946e0d23d5d382c2"
+      "bytes": 10237,
+      "sha256": "a10f7806163cad412a3a7d3650868ad602514f4b29fb97ad651ea8c16aeb0697"
     },
     {
       "path": "src/render/office.rs",
-      "bytes": 18725,
-      "sha256": "96a03811c137c3e3a52b9f7368cfaecf43949f1f384c4da3af14bcc47d21e158"
+      "bytes": 20354,
+      "sha256": "ef363213cd41ed769c376b6fb637764c4b3f1bcb7f211effd30828d6facfb546"
     },
     {
       "path": "src/render/office/accounts.rs",
@@ -546,8 +546,8 @@
     },
     {
       "path": "src/render/office/system.rs",
-      "bytes": 13991,
-      "sha256": "2700cfe63b8e96e06cf915dd8b7841f1e17a79764f5821b98314f51346ef754f"
+      "bytes": 14100,
+      "sha256": "f68d2a91bff6a6ac9679c799c1f74aea67d82350128f13d7eefb333cdcad36aa"
     },
     {
       "path": "src/render/peer.rs",
@@ -581,8 +581,8 @@
     },
     {
       "path": "src/render/triage.rs",
-      "bytes": 20177,
-      "sha256": "04708db8a194aee5063c133183b50c2d2b15b40158f628836ac8d698d5c34687"
+      "bytes": 20663,
+      "sha256": "48cb82943cd29f4b19c3081b33ed652033a40443b3e489215a31a8ce3958f605"
     },
     {
       "path": "src/reports.rs",
@@ -641,8 +641,8 @@
     },
     {
       "path": "src/voice_install.rs",
-      "bytes": 26263,
-      "sha256": "82392a2593dea925a3a8053c65b64ff5589045211f352a5be2e6bf04c95a0bd2"
+      "bytes": 26975,
+      "sha256": "29cf03091ab0d28d76b8255b148caaf752a2e2b4c9363f3dafcd6a301cb8d042"
     },
     {
       "path": "src/workflow.rs",
@@ -826,8 +826,8 @@
     },
     {
       "path": "tests/round6.rs",
-      "bytes": 47694,
-      "sha256": "d923891f471dbbd095a047a81eec9ac56ce9a51df2a7e88322762ed27023a75b"
+      "bytes": 60152,
+      "sha256": "c83c321b86402efd9d749262a82e39ee293dbcf454c32fbe8bb3dfe684f1ea67"
     },
     {
       "path": "tests/safety430.rs",

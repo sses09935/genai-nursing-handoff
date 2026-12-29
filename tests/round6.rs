@@ -1154,3 +1154,248 @@ fn week_one_leak_can_go_on_after_a_clean_rerun() {
     assert!(policy.contains("修好後重跑十二題，沒有漏轉就可以開始"));
     assert!(policy.contains("開始試行後，該轉給人卻沒轉，或沒有核准就發布"));
 }
+/// 起草提示只能叫人改用現在真的能用的方式。B 沒有開放又停用 C 時，原本會同時出現兩句互相矛盾的建議。
+#[test]
+fn draft_hint_only_names_what_can_be_used() {
+    for closed in [true, false] {
+        for stopped in [vec!["template"], vec![], vec!["model"], vec!["model", "template"]] {
+            let s = Site::new();
+            if closed {
+                s.save("/admin/settings", "model-scope=eval");
+            }
+            for engine in &stopped {
+                s.save(GOV, &format!("engine={engine}&case=EVAL-01&seq=0&action=pause&reason=合成停用查核"));
+            }
+            let model = !closed && !stopped.contains(&"model");
+            let template = !stopped.contains(&"template");
+            let page = s.page(&s.out, "/case/DEMO-01");
+            let hints = page.matches("請改用 A").count() + page.matches("請選 A 自行撰寫").count();
+            assert_eq!(hints, usize::from(!(model && template)), "沒開放 {closed} 停用 {stopped:?}");
+            assert_eq!(model, !page.contains(r#"data-act="model" disabled data-unavailable"#));
+            assert_eq!(template, !page.contains(r#"data-act="generate" disabled data-unavailable"#));
+            assert_eq!(!model && !template, page.contains("請選 A 自行撰寫"));
+            assert!(model || !page.contains("改用 A 或 B"), "沒開放 {closed} 停用 {stopped:?}");
+            assert!(template || !page.contains("改用 A 或 C"), "沒開放 {closed} 停用 {stopped:?}");
+            assert_eq!(template, page.contains("第一次練習請選 C"), "沒開放 {closed} 停用 {stopped:?}");
+        }
+    }
+}
+#[test]
+fn guide_and_settings_do_not_promise_unavailable_methods() {
+    let s = Site::new();
+    s.save("/admin/settings", "model-scope=eval");
+    s.save(GOV, PAUSE);
+    let demo = s.page(&s.out, "/case/DEMO-01");
+    assert!(demo.contains("請選 A 自行撰寫"));
+    assert!(s.page(&s.out, BED).contains("請改用 A 或 B"));
+    for page in [s.page("", "/login"), demo, s.page(&s.out, "/samples")] {
+        assert!(!page.contains("01 床選 C") && !page.contains("01 床選 B"));
+        assert!(!page.contains("選 A 自行撰寫、B 本機模型或 C 固定範本"));
+        assert!(!page.contains("寫法可參考 C 固定範本"));
+    }
+    let settings = s.page(&s.admin, "/admin/settings");
+    assert!(!settings.contains("仍可選 A 自行撰寫或 C 固定範本"));
+}
+
+#[test]
+fn resolve_sources_before_recommending_a_draft() {
+    let s = Site::new();
+    s.save("/admin/settings", "model-scope=off");
+    let page = s.page(&s.out, "/case/DEMO-02");
+    assert!(page.contains("先不起草"));
+    assert!(!page.contains("請改用 A") && !page.contains("第一次練習請選 C"));
+    let resolved = s.form(&s.out, CaseId::Demo02, "action=resolve");
+    assert!(resolved.contains("請改用 A 或 C") && resolved.contains("第一次練習請選 C"));
+    let intake = s.page(&s.out, "/intake?bed=DEMO-01");
+    let boot = field(&intake, r#"name="boot" value=""#);
+    let body = format!("bed=DEMO-01&revision=0&boot={boot}&action=start&mode=clean&consent=yes");
+    assert_eq!(s.post(&s.out, "/intake", &body).status(), 303);
+    let pending = s.page(&s.out, "/case/DEMO-01");
+    assert!(pending.contains("尚未完成校對"));
+    assert!(!pending.contains("請改用 A") && !pending.contains("第一次練習請選 C"));
+}
+
+/// 用既有的測試起草器模擬等待期間停用範本，走和模型忙碌相同的回應分支。
+#[test]
+fn busy_model_does_not_offer_paused_template() {
+    let tmp = TempDir::new("busy-pause");
+    let dir = tmp.path().to_owned();
+    let busy: handoff_core::engine::DraftGenerator = std::sync::Arc::new(move |_, _, _| {
+        let db = database::open(&dir).unwrap();
+        let (model, rules) = handoff_core::governance::version("template").unwrap();
+        database::governance_event(&db, "template", model, rules, "paused", "合成停用查核", "ward.admin").unwrap();
+        handoff_core::engine::DraftResult {
+            draft: String::new(), engine: "rust-model-fallback".into(),
+            reason: Some("另一床正在起草，請稍後重試".into()), execution_id: None,
+        }
+    });
+    let e = common::new_engine(&tmp, Some(busy), None);
+    let out = login_cookie(&e, Outgoing, Outgoing.portal());
+    let r = post_action(&e, &out, ID, "generate", r#"{"confirmed":true}"#);
+    let text = String::from_utf8_lossy(r.body());
+    assert_eq!(r.status(), 409);
+    assert!(text.contains("MODEL_BUSY") && text.contains("改選 A 自行撰寫") && !text.contains("改選 C"));
+    assert_eq!(case_snapshot(&e, ID).phase, Phase::Prepare);
+}
+
+/// 頁面開著時 B 被關掉，送出後的說明也不能叫人改選已停用的 C。
+#[test]
+fn closed_model_error_only_names_what_can_be_used() {
+    let s = Site::new();
+    s.save("/admin/settings", "model-scope=off");
+    let refused = || {
+        let r = s.post(&s.out, "/case/DEMO-01/action", "revision=0&action=model&confirmed=true");
+        assert_eq!(r.status(), 303);
+        s.page(&s.out, r.header("Location").unwrap())
+    };
+    assert!(refused().contains("請改選 A 自行撰寫或 C 固定範本"));
+    s.save(GOV, PAUSE);
+    let page = refused();
+    assert!(page.contains("請改選 A 自行撰寫，") && !page.contains("或 C 固定範本，"));
+}
+const NOTICE: &str = "op=publish&level=warn&title=交班前確認&body=請先核對本班排程";
+
+/// 用暫存工作站模擬單一查詢失敗，其他資料仍要照常顯示。
+#[test]
+fn unreadable_reminders_are_said_out_loud() {
+    let s = Site::new();
+    s.issue();
+    s.flag();
+    s.save("/admin/notices", NOTICE);
+    s.save("/admin/settings", "show-demo=off&model-scope=eval");
+    s.save(INC, NEW);
+    s.save(GOV, PAUSE);
+    let inc = s.login(Incoming);
+    let before = s.page(&inc, BED);
+    assert!(before.contains(WARN) && before.contains("請先核對本班排程") && !before.contains("data-unread"));
+
+    s.db.execute_batch("ALTER TABLE tickets RENAME TO tickets_x").unwrap();
+    for path in [BED, "/overview"] {
+        let page = s.page(&inc, path);
+        assert!(page.contains("複查有錯，先不要承接") && page.contains("請先核對本班排程"), "{path}");
+        assert!(page.contains("問題回報筆數暫時讀不到") && page.contains("data-unread"));
+        assert!(!page.contains("看不到錯稿提醒") && !page.contains("公告暫時讀不到"));
+    }
+    assert!(s.page(&inc, BED).contains(WARN));
+    assert!(s.page(&s.admin, "/admin/case/EVAL-01").contains(WARN));
+    assert!(!s.page(&s.out, BED).contains("下一步由接班護理師閱讀"));
+    assert!(s.page(&s.out, "/case/DEMO-01").contains("請選 A 自行撰寫"));
+    assert!(!s.page("", "/login?role=outgoing").contains("本角色教學帳密"));
+    let settings = s.page(&s.admin, "/admin/settings");
+    assert!(settings.contains("data-unread") && settings.contains("件還沒結案") && settings.contains("個版本停用中"));
+    for path in ["/admin/triage", "/admin/triage.csv"] {
+        assert!(s.page(&s.admin, path).contains("複查發現這一版有錯"), "{path}");
+    }
+    assert!(s.page(&s.admin, PACK).contains(WARN));
+
+    s.db.execute_batch("ALTER TABLE tickets_x RENAME TO tickets").unwrap();
+    let after = s.page(&inc, BED);
+    assert!(after.contains(WARN) && !after.contains("data-unread"));
+}
+
+#[test]
+fn dashboard_keeps_wrong_drafts_when_counts_fail() {
+    let s = Site::new();
+    s.issue();
+    s.flag();
+    for (table, name) in [("tickets", "問題回報"), ("incidents", "事故登錄")] {
+        s.db.execute_batch(&format!("ALTER TABLE {table} RENAME TO hidden")).unwrap();
+        let home = s.page(&s.admin, "/admin/dashboard");
+        assert!(home.contains("複查發現發布的稿有錯") && home.contains("data-unread"), "{table}");
+        assert!(home.contains(&format!("{name}暫時讀不到")) && home.contains("清單不完整"));
+        s.db.execute_batch(&format!("ALTER TABLE hidden RENAME TO {table}")).unwrap();
+    }
+    assert!(!s.page(&s.admin, "/admin/dashboard").contains("data-unread"));
+}
+
+#[test]
+fn system_checks_survive_an_unreadable_count() {
+    let s = Site::new();
+    s.save(GOV, PAUSE);
+    s.save("/admin/notices", NOTICE);
+    s.db.execute_batch("ALTER TABLE tickets RENAME TO tickets_x").unwrap();
+    let page = s.page(&s.admin, "/admin/system");
+    assert!(page.contains("已停用") && page.contains("問題回報筆數暫時讀不到"));
+    let counts = page.split_once(r#"id="tables""#).unwrap().1;
+    assert!(counts.split("</tr>").any(|row| row.contains("公告</th>") && row.contains(">1</td>")));
+    assert!(counts.split("</tr>").any(|row| row.contains("問題回報</th>") && row.contains(">暫時讀不到</td>")));
+}
+
+#[test]
+fn overdue_reminder_checks_the_review_before_asking_for_a_signature() {
+    let s = Site::new();
+    s.issue();
+    // 在合成備份裡同步調整床位和封存版的發布時間，讓承接提醒到期。
+    let mut doc = s.export();
+    let at = ISO8601::format_ms(ISO8601::now_ms() - 31 * 60_000);
+    let state = &mut doc["tables"]["state"][0][1];
+    let mut snapshot: Value = serde_json::from_str(state.as_str().unwrap()).unwrap();
+    snapshot["cases"]["EVAL-01"]["versions"][0]["at"] = json!(at);
+    *state = Value::String(snapshot.to_string());
+    let row = &mut doc["tables"]["publications"][0];
+    let mut version: Value = serde_json::from_str(row[4].as_str().unwrap()).unwrap();
+    version["at"] = json!(at);
+    row[3] = json!(at);
+    row[4] = Value::String(version.to_string());
+
+    let old = s.restore(&doc);
+    let home = || old.page(&old.admin, "/admin/dashboard");
+    let sign = "請聯絡接班護理師閱讀並簽認";
+    assert!(home().contains(sign));
+    old.flag();
+    let wrong = home();
+    assert!(wrong.contains("還沒有人承接"));
+    assert!(!wrong.contains(sign), "判錯後仍然催簽");
+    old.db.execute_batch("ALTER TABLE reviews RENAME TO reviews_x").unwrap();
+    let unknown = home();
+    assert!(unknown.contains("錯稿提醒暫時讀不到"));
+    assert!(!unknown.contains(sign), "複查讀不到仍然催簽");
+}
+
+#[test]
+fn lost_notices_do_not_erase_task_warnings() {
+    let s = Site::new();
+    let ex = s.login(Executor);
+    drive_to_phase(&s.e, ID, Phase::Tasks, &s.out, &s.login(Incoming), "");
+    s.flag();
+    s.db.execute_batch("ALTER TABLE notices RENAME TO notices_x").unwrap();
+    for path in [BED, "/tasks", "/overview"] {
+        let html = s.page(&ex, path);
+        let page = html.split_once("</main>").unwrap().0;
+        assert!(page.contains("公告暫時讀不到") && page.contains("複查有錯，先不要執行"), "{path}");
+        assert!(!page.contains("錯稿提醒暫時讀不到") && !page.contains("· 回填結果"));
+    }
+    assert!(s.page(&ex, BED).contains(WARN));
+    s.db.execute_batch("ALTER TABLE notices_x RENAME TO notices; ALTER TABLE reviews RENAME TO reviews_x").unwrap();
+    let tasks = s.page(&ex, "/tasks");
+    assert!(tasks.contains("錯稿提醒待確認") && !tasks.contains(">回填結果<"));
+    s.save("/admin/settings", "front-open=off");
+    assert!(s.page("", "/login").contains("前台目前暫停使用"));
+}
+
+#[test]
+fn unavailable_reviews_never_mean_safe_to_accept() {
+    let s = Site::new();
+    let inc = s.login(Incoming);
+    s.issue();
+    s.flag();
+    s.save("/admin/notices", NOTICE);
+    s.save(GOV, PAUSE);
+    s.save(INC, STOP);
+    s.db.execute_batch("ALTER TABLE reviews RENAME TO reviews_x").unwrap();
+    for path in [BED, "/overview"] {
+        let page = s.page(&inc, path);
+        assert!(page.contains("錯稿提醒暫時讀不到") && page.contains("請先核對本班排程"), "{path}");
+        assert!(!page.contains(WARN) && !page.contains("已發布待承接"));
+    }
+    for path in ["/admin/triage", "/admin/triage.csv"] {
+        let page = s.page(&s.admin, path);
+        assert!(page.contains("錯稿提醒暫時讀不到") && !page.contains("請接班者閱讀並簽認承接"), "{path}");
+    }
+    let home = s.page(&s.admin, "/admin/dashboard");
+    assert!(home.contains("停版追查") && home.contains("稿件複查暫時讀不到"));
+    assert!(home.contains("停機補登還有 13 床沒核對"));
+    s.db.execute_batch("ALTER TABLE reviews_x RENAME TO reviews").unwrap();
+    let after = s.page(&inc, BED);
+    assert!(after.contains(WARN) && !after.contains("data-unread"));
+}

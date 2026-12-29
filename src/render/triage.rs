@@ -96,7 +96,9 @@ impl Row {
     }
     fn action(&self) -> &'static str {
         use crate::questions::Wait;
-        if self.phase.is_published() && super::office::is_flagged(self.id) {
+        if self.phase.is_published() && super::office::reviews_unread() {
+            "錯稿提醒暫時讀不到，請先向當班主管確認這一版交班稿"
+        } else if self.phase.is_published() && super::office::is_flagged(self.id) {
             "複查發現這一版有錯，請交班者撤回，並先告知接班者、待辦執行者和當班主管"
         } else if self.escalated && self.turn == Wait::Admin && self.overdue > 0 {
             "追蹤已逾時，請聯繫責任人及代理人，並由管理者覆核重大疑點"
@@ -161,7 +163,7 @@ fn rows(cases: &[CaseState; 13]) -> Vec<Row> {
 }
 
 /// 哪一床、什麼事、由誰接手。一床有好幾件時各列一筆，逾時和重大疑點排前面。
-pub(crate) fn attention(cases: &[CaseState; 13], accept_ms: i64, now: i64) -> Vec<Todo> {
+pub(crate) fn attention(cases: &[CaseState; 13], accept_ms: i64, now: i64, wrong: Option<&[CaseId]>) -> Vec<Todo> {
     let mut out = Vec::new();
     let mut add = |id: CaseId, level, rank, what: String, detail: String| {
         out.push(Todo {
@@ -197,6 +199,8 @@ pub(crate) fn attention(cases: &[CaseState; 13], accept_ms: i64, now: i64) -> Ve
             // 卡在主管查核時上面已經列了一筆，不能又叫接班者去簽。
             match row.turn {
                 crate::questions::Wait::Admin => {}
+                // 判錯或讀不到複查結果時，仍要提醒逾時，但不能催簽。
+                _ if wrong.is_none_or(|beds| beds.contains(&id)) => add(id, "down", 3, format!("{since}還沒有人承接"), "請暫緩承接，先聯絡交班護理師和當班主管".into()),
                 crate::questions::Wait::Giver => add(id, "down", 3, format!("{since}還沒有人承接"), "疑點還沒有回覆，請先聯絡交班護理師".into()),
                 crate::questions::Wait::Receiver => add(id, "down", 3, format!("{since}還沒有人承接"), "疑點已有回覆，請聯絡接班護理師閱讀並確認".into()),
                 crate::questions::Wait::Nobody => add(id, "down", 3, format!("{since}還沒有人承接"), "請聯絡接班護理師閱讀並簽認".into()),

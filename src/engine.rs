@@ -420,7 +420,8 @@ impl ServerEngine {
         // 另一床正在用模型。這一床什麼都還沒做，維持原狀，等一下可以再按一次。
         if gen.reason.as_deref().is_some_and(|why| why.contains("另一床正在起草")) {
             let mut s=self.lock(); if s.generating.get(&cid).is_some_and(|t| Arc::ptr_eq(t,&tok)) { s.generating.remove(&cid); }
-            return Err(err(409,"MODEL_BUSY","本機模型正在處理另一份內容，一次只能做一份。這一床沒有改變，請等約一分鐘再按一次，或改選 C 固定範本。"));
+            let other = if self.suspended("template") { "A 自行撰寫" } else { "C 固定範本" };
+            return Err(err(409, "MODEL_BUSY", format!("本機模型正在處理另一份內容，一次只能做一份。這一床沒有改變，請等約一分鐘再按一次，或改選 {other}。")));
         }
         let draft=Workflow::identified(fx,&next.sources,&gen.draft);
         run.generation_ms=start.elapsed().as_millis() as u64;
@@ -969,7 +970,10 @@ impl ServerEngine {
                 return Ok((SyncDispatch::Done(Self::jresp(200,result,vec![])),rev))
             }
             let model=action=="model";
-            if model && !s.config.model_open(cid) { return Err(err(409,"MODEL_CLOSED","這一床目前沒有開放 B 本機模型。請改選 A 自行撰寫或 C 固定範本，要調整開放範圍請洽教學管理者。")); }
+            if model && !s.config.model_open(cid) {
+                let other = if self.suspended("template") { "A 自行撰寫" } else { "A 自行撰寫或 C 固定範本" };
+                return Err(err(409, "MODEL_CLOSED", format!("這一床目前沒有開放 B 本機模型。請改選 {other}，要調整開放範圍請洽教學管理者。")));
+            }
             let action=if model {"generate"} else {action};
             let before = s.cases[cid.idx()].clone();
             // 帶入本床原文只用在空稿。頁面開著時可能已經自動存過字，以工作站目前的稿件為準。

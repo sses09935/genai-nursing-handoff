@@ -4,7 +4,7 @@
     "enhance.js": "2cc356b4225274e87e6ac172c20f785dc20ec976a963c468511f173da73aad9b",
     "handoff_web.js": "246e61d30d548cd0a726d61ebbab2ee54a9b1b3a559b1fe2f98705dd4ec53d03",
     "handoff_web_bg.wasm": "0960c3807db239b665b678b654d5e7a324d93ebe1973076bda62f7c5e4e26586",
-    "runtime/darwin-arm64/handoff-station": "0d6a87839f543e21f91c1e054d33d32b0b09c58fd2dd3662dfec541abe58d59b",
+    "runtime/darwin-arm64/handoff-station": "d5763d2314fc90abffc65ecb34723ba2669fc1151eb279756946b4794677c86f",
     "station.css": "5e38263bd49c8b5ac72ede7311933c0b15c861aa6e11848db41411cdec071529"
   },
   "runs": [
@@ -12,8 +12,8 @@
       "mode": "intake",
       "port": 19849,
       "version": "4.3.0",
-      "startedEpochMs": 1798555718005,
-      "finishedEpochMs": 1798555745386,
+      "startedEpochMs": 1798567507976,
+      "finishedEpochMs": 1798567536287,
       "passed": true,
       "issues": 0,
       "sessions": [
@@ -70,17 +70,17 @@
       },
       "evidence": {
         "measurements.jsonl": "e05f677c0b956feb6d396ad27506469f199aad1cacdf66a673b75e5efd7114cc",
-        "results.json": "3b3a209108388964064ab8223484ad82f8758a9404457cecee7d271a125f16bd",
+        "results.json": "d4f39eba0dd760fe9511aee043dbc5694171ccdd580e2673051e7bcdae912cf0",
         "steps.jsonl": "411c5e13c9eac7f1134a860faaa2dba001c2d686f0b9876c014e631b8633bc4b",
-        "summary.json": "efe50e38fd2ede45e5ca2a7020e3dd5d07d676e7812051336df1c7f7fb3e1253"
+        "summary.json": "634f2c05b9a5e0e816fc91f452ef9b80cea0a638cbbec463048731aed4b4ed34"
       }
     },
     {
       "mode": "handoff",
       "port": 19850,
       "version": "4.3.0",
-      "startedEpochMs": 1798555718008,
-      "finishedEpochMs": 1798555755148,
+      "startedEpochMs": 1798567507976,
+      "finishedEpochMs": 1798567546035,
       "passed": true,
       "issues": 0,
       "sessions": [
@@ -154,18 +154,18 @@
         "verified": true
       },
       "evidence": {
-        "measurements.jsonl": "20572e78a86e202088f6649d1bc52c173af724f3bf38d2743e699139374c027c",
-        "results.json": "67916636a56b42b9b0df5b6bd15ece44ec7471688c19a217529485f6b36eb255",
+        "measurements.jsonl": "03e5a6e57f8f236e110558cf4c76024f880f2e43f4a95053962bf4b5a4e39041",
+        "results.json": "a60892f8acca5ee38be1248e29a8d95473b5b36f40c974b65c873ce2fb99a623",
         "steps.jsonl": "61be5f3f24fb030b46b13a96811bac83bff1afcaf6f5ba01e1c74f6be9026eb8",
-        "summary.json": "689e420f316043363707a22612ed9fc780264b7cce96394d39501b25d892b69d"
+        "summary.json": "6bff3a83a6472c293debff75a190f45d5494cf7160daaa094a528bf47f140458"
       }
     },
     {
       "mode": "peer",
       "port": 19851,
       "version": "4.3.0",
-      "startedEpochMs": 1798555718021,
-      "finishedEpochMs": 1798555749579,
+      "startedEpochMs": 1798567507977,
+      "finishedEpochMs": 1798567540194,
       "passed": true,
       "issues": 0,
       "sessions": [
@@ -221,12 +221,12 @@
         "verified": true
       },
       "evidence": {
-        "measurements.jsonl": "99baf9f664b3a085e7cac7afd2fc203b580d49f04b1c7a718b263dfd267bfdb5",
-        "results.json": "3b0bfec1e040fafaf5af526c0ed7b66e6794147665d261f595094b3511c8237a",
-        "steps.jsonl": "213c98200d75802d1300308f9cd2224ef337c2438e81cfbd8f748ee3764bf2e7",
-        "summary.json": "fe0fde6e83ffaf67929f7b0055aa4b2445711ad410f2c59db786f09df7acf1b6"
+        "measurements.jsonl": "cfb54160aab524cd2674c55a32bbb761135cd917eb7ea2d23e8ed196a3077c78",
+        "results.json": "30da79bd2645ec905bd4c7f1a11731f1c54e60b15981fdeb4ee9936082e213a1",
+        "steps.jsonl": "9a8bf1be2f6f7ac93b803b6f17f35afdd6722021233c1d64b032150e53e75469",
+        "summary.json": "4de75bb8cf811aefb6a6f622812dc0997611d9d379010057bc27fcafbdd25d01"
       }
     }
   ],
-  "revision": "2026-12-29 傍晚重做管理後台"
+  "revision": "2026-12-30 凌晨修正三個錯誤"
 }

@@ -213,8 +213,8 @@ pub fn checks(site: &Path, data: &Path, cfg: &Config, started_ms: i64) -> Result
     Ok(out)
 }
 
-/// 每張資料表各有幾筆，給系統狀態頁看。
-pub fn tables(data: &Path) -> Result<Vec<(&'static str, i64)>> {
+/// 單一資料表的筆數讀不到時，保留其他筆數和服務檢查。
+pub fn tables(data: &Path) -> Result<Vec<(&'static str, Option<i64>)>> {
     const NAMES: [(&str, &str); 8] = [
         ("rounds", "起草紀錄"),
         ("publications", "已發布的稿"),
@@ -226,5 +226,10 @@ pub fn tables(data: &Path) -> Result<Vec<(&'static str, i64)>> {
         ("tickets", "問題回報"),
     ];
     let db = database::open(data)?;
-    NAMES.iter().map(|(table, name)| Ok((*name, db.query_row(&format!("SELECT count(*) FROM {table}"), [], |r| r.get(0))?))).collect()
+    let mut counts = Vec::new();
+    for (table, name) in NAMES {
+        let count = db.query_row(&format!("SELECT count(*) FROM {table}"), [], |r| r.get(0)).ok();
+        counts.push((name, count));
+    }
+    Ok(counts)
 }
